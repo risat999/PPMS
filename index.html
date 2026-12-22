@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14365c"><title>Petrol Pump Management System</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14263d;--muted:#5b6b7f;--line:#d3dde7;--navy:#14365c;--accent:#175a9e;--soft:#e7eff8;--red:#b5302b;--redsoft:#fcecea;--green:#197049;--greensoft:#e5f4ec;--octane:#b4561d;--diesel:#197049;--mobil:#6a4c93;--input:#fff;--meter:#0f2238;--meterink:#f4f8fc}
+:root[data-theme=dark]{--bg:#0e1621;--card:#17222f;--ink:#e6edf5;--muted:#9fb0c3;--line:#2d3d50;--navy:#0a2038;--accent:#5ea6ee;--soft:#1f3044;--red:#ff8078;--redsoft:#3a2023;--green:#5fd29a;--greensoft:#153529;--octane:#f29a5c;--diesel:#5fd29a;--mobil:#bfa3ee;--input:#111b27;--meter:#060d16}
+*{box-sizing:border-box}html{font-size:15px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;line-height:1.45}
+h1,h2,h3,h4,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--octane)}.top>div{max-width:1040px;margin:auto;padding:14px;display:flex;gap:12px;align-items:center}
+.logo{width:52px;height:52px;flex:none;border:1px dashed #ffffff90;border-radius:8px;display:grid;place-items:center;font-size:.7rem;font-weight:800;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.top h1{font-size:1.15rem}.top p{font-size:.8rem;color:#cfdded}
+.wrap{max-width:1040px;margin:auto;padding:4px 8px 150px}
+.nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}.nav:empty{display:none}.nav button{flex:1;border:0;background:transparent;border-radius:8px;padding:11px;font-weight:750;color:var(--muted)}.nav button.on{background:var(--accent);color:#fff}:root[data-theme=dark] .nav button.on{color:#06101c}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.card>h2,.head h2{font-size:1.1rem}.card>h3,.head h3{font-size:1rem}.card>*+*{margin-top:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:520px;margin-inline:auto}.tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:10px}.tile:nth-child(2){border-top-color:var(--octane)}.tile:nth-child(3){border-top-color:var(--diesel)}.tile:nth-child(4){border-top-color:var(--pink)}.tile b{display:block;font-size:1.1rem}.tile span{color:var(--muted);font-size:.87rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:650;color:var(--muted);min-width:0}
+input,select,textarea{width:100%;min-width:0;background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:10px;font-size:1.05rem;font-weight:500}
+input[type=checkbox]{width:auto;transform:scale(1.3);margin-right:8px}input.bad{border-color:var(--red);background:var(--redsoft)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;display:inline-block}:root[data-theme=dark] .btn{color:#06101c}
+.btn.alt{background:transparent;color:var(--accent)!important}.btn.red{background:var(--redsoft);border-color:var(--red);color:var(--red)!important}.btn.sm{padding:6px 10px;font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:650}.tabs button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.note{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.88rem}.warn{background:var(--redsoft);color:var(--red);border-radius:8px;padding:10px 12px;font-weight:650;margin-top:12px}.muted{color:var(--muted);font-size:.87rem}
+.reg{border:1px solid var(--line);border-radius:8px;overflow:hidden}.rh,.rr{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr .8fr 1fr;gap:8px;align-items:center;padding:8px 10px}.rh{background:var(--soft);font-weight:750;font-size:.82rem}.rr{border-top:1px solid var(--line)}.rr.gap{border-top:6px solid var(--line)}
+.mname{font-weight:800;border-left:5px solid var(--diesel);padding-left:8px}.mname small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}.HOBC .mname{border-color:var(--octane)}.Mobil .mname{border-color:var(--mobil)}
+.num{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}.lb{display:none}.tag{font-size:.7rem;border-radius:4px;padding:1px 6px;background:var(--soft);color:var(--accent);font-weight:700;border:0;margin-top:3px}
+.line{display:grid;grid-template-columns:28px 1fr 130px auto;gap:6px;align-items:center}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem}.exp{border-color:var(--red)}.exp h3,.exp .sum,.redt{color:var(--red)}.greent{color:var(--green)}
+.meter{background:var(--meter);color:var(--meterink);border-radius:10px;padding:14px;margin-top:12px}.meter .sum{font-weight:600;align-items:baseline}.meter output{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.diff{margin-top:8px;border-radius:8px;padding:10px;font-weight:800;font-size:1.2rem;text-align:center}.diff.short{background:var(--redsoft);color:var(--red)}.diff.excess{background:var(--greensoft);color:var(--green)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.87rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--soft)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.tot td{font-weight:800;background:var(--soft)}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 10px}summary{cursor:pointer;font-weight:700}details>*+*{margin-top:8px}
+.hide{display:none!important}
+.overlay{position:fixed;inset:0;z-index:30;background:#06101ccc;display:flex;align-items:center;justify-content:center;padding:14px}.dialog{background:var(--card);border-radius:12px;padding:16px;width:min(440px,100%);max-height:88vh;overflow:auto}.dialog>*+*{margin-top:10px}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:40;background:var(--meter);color:#fff;border-radius:8px;padding:11px 16px;font-weight:650;width:max-content;max-width:92vw}.toast.err{background:#8f211d}
+:root{--paper:#fffefb;--rule:#3b4654;--pink:#b0176e}:root[data-theme=dark]{--paper:#121a24;--rule:#64758a;--pink:#ff7ac2}
+.pad{padding:8px 2px}.head.pad>.head{width:100%}
+.khata{background:var(--paper);border:1px solid var(--rule);margin-top:8px}
+.ktitle{text-align:center;padding:10px 6px 4px}.ktitle b{display:block;font-size:1.15rem}.ktitle small{color:var(--muted)}
+.kmeta{display:flex;gap:6px;align-items:center;padding:6px}.kmeta .month{font-weight:800;text-transform:uppercase}.kmeta select{flex:1;font-size:.9rem;padding:6px;color:var(--pink);font-weight:800}.kmeta input{width:9.6em;font-size:.9rem;padding:6px}
+.kr{display:grid;grid-template-columns:17% 26% 26% 14% 17%;border-top:1px solid var(--rule);min-height:42px}.kr>*{display:flex;align-items:center;justify-content:center;min-width:0;border-left:1px solid var(--rule);overflow:hidden}.kr>:first-child{border-left:0}
+.khead{font-weight:800;font-size:.8rem;min-height:30px}.kr.gap{min-height:18px}.kn{font-weight:800;font-size:.8rem;text-align:center}
+.kr input,.open{border:0;border-radius:0;background:transparent;width:100%;height:100%;padding:2px;text-align:center;font-size:.86rem;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.open{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.open i{font-style:normal;font-size:.58rem;color:var(--accent);font-weight:800}button:disabled{opacity:1;cursor:default}
+.kv{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}button.kv{border:0;border-left:1px solid var(--rule);background:transparent;padding:0}
+.ks{border-top:1px solid var(--rule);padding:8px;display:flex;flex-direction:column;gap:6px}.ks.pink,.ks.pink input,.ks.pink b,.ks.pink .btn{color:var(--pink)}.ks.pink .btn{border-color:var(--pink)}
+.kh,.kt{display:flex;justify-content:space-between;align-items:center}.kl{display:grid;grid-template-columns:18px 1fr 92px 26px;gap:4px;align-items:center}.ks input,.ks select{border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:5px 2px;background:transparent}.ks input.amt{text-align:right}.x{border:0;background:transparent;color:var(--red)}
+.kcash{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end}.kshort{display:flex;flex-direction:column;font-weight:700;color:var(--red)}.kworkers{text-align:center;font-weight:800}.ks textarea{font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{border:1px solid var(--line);background:transparent;border-radius:20px;padding:5px 10px}.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+input.bad,select.bad,.open.bad{background:var(--redsoft)!important;outline:2px solid var(--red)}
+.bar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:20;background:var(--meter);color:var(--meterink);display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:700}.bar output{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.keypad{position:fixed;left:0;right:0;bottom:0;z-index:28;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--accent)}.keypad button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px;font-size:1.3rem;font-weight:800}.keypad button:last-child{grid-column:span 2;background:var(--accent);color:#fff}
+.slist{display:flex;flex-direction:column}.slist button{display:flex;justify-content:space-between;background:transparent;border:0;border-top:1px solid var(--line);padding:15px 4px;text-align:left;font-weight:700}.slist span{color:var(--muted)}
+.lock{max-width:340px;margin:30px auto;display:flex;flex-direction:column;gap:10px;text-align:center}.lock input{text-align:center;font-size:1.6rem;letter-spacing:.3em}.code{font-size:2rem;font-weight:800;text-align:center;letter-spacing:.15em}
+.overlay{align-items:flex-end!important}.pick{display:block;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-weight:750}.pick input{width:auto;margin-right:8px}.pick small{display:block;color:var(--muted);font-weight:500}
+.mark{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-weight:700}.mark small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}.mark div{display:flex;gap:5px;flex:none}.mark button{min-width:44px;height:40px;border:1px solid var(--line);background:transparent;border-radius:8px;font-weight:800}.mark button.on[data-v=Present]{background:var(--accent);color:#fff}.mark button.on[data-v=Absent]{background:var(--pink);color:#fff}.mark button.on[data-v=Leave]{background:var(--octane);color:#fff}
+.salebox{display:flex;gap:8px;align-items:flex-end}.salebox label{flex:1}
+.htitle{display:flex;flex-direction:column;text-align:center;font-size:.85rem}.htitle b{font-size:1.1rem}
+.hwrap{overflow:auto;max-height:65vh;border:1px solid var(--rule);background:var(--paper)}.hazira{font-size:.75rem;width:max-content}.hazira th,.hazira td{border-color:var(--rule);text-align:center;padding:4px 3px;min-width:22px}.hazira thead th{position:sticky;top:0}.hazira .nm{position:sticky;left:0;background:var(--paper);text-align:left;min-width:110px;max-width:140px;font-weight:750;z-index:1}.hazira th.nm{z-index:2;background:var(--soft)}.hazira td.a{color:var(--pink);font-weight:800}.hazira td.d{font-weight:900;background:var(--soft)}.hazira td.off{background:var(--line)}
+#print{display:none}
+@media(max-width:640px){.rh{display:none}.rr{grid-template-columns:1fr 1fr;padding:10px}.mname{grid-column:1/-1}.lb{display:block;font-size:.75rem;color:var(--muted);font-weight:650;text-align:left}.num{text-align:left}.line{grid-template-columns:22px 1fr 96px auto}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .18s}@keyframes up{from{opacity:0}}}
+@media print{body{background:#fff;color:#000}body>*:not(#print){display:none!important}#print{display:block;--line:#888;--soft:#eee;--ink:#000;--muted:#333;--red:#900;--green:#060;font-size:11px}#print .ph{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}#print .ph img{height:48px}#print table{margin:6px 0;font-size:10.5px}#print tr{break-inside:avoid}#print h3{margin-top:10px;font-size:13px}#print .block{break-inside:avoid}#print .sign{display:flex;justify-content:space-between;margin-top:44px}#print .sign span{border-top:1px solid #000;padding:3px 20px}#print .scroll,#print .hwrap{overflow:visible;max-height:none}#print{--paper:#fff;--rule:#555;--pink:#b0176e}#print .hazira{width:100%;font-size:7.5px}#print .hazira th,#print .hazira td{padding:2px 1px;min-width:0}#print .hazira .nm{position:static;min-width:60px}#print .hazira thead th{position:static}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.khead button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-left:1px solid var(--rule);border-radius:0;background:var(--soft);font-weight:800;font-size:.8rem;padding:2px;color:inherit}.khead small{font-size:.58rem;color:var(--accent)}.kr input[readonly]{color:var(--muted)}
+.mt td,.mt th{padding:6px 3px;font-size:.82rem}.sumline{margin:6px 0 14px;font-weight:800;text-align:right}
+.salebtns{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.salebtns label{flex:1 1 130px}
+.hazira input{border:0;border-radius:0;background:transparent;padding:4px 2px;width:100%;min-width:0;font-weight:700;font-size:.8rem}.hazira tbody tr{height:30px}.hazira .ename{width:112px}.hazira .erole{width:70px}
+.cr{display:grid;grid-template-columns:64px 1fr 1fr 62px;gap:5px;align-items:center;margin-bottom:6px}.cr input{padding:8px 4px;font-size:.85rem;text-align:center}.cr output{text-align:right;font-weight:700;font-size:.8rem}
+
+header.hide{display:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.cal>*{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:8px;background:transparent;font-weight:700;padding:0}.cal .has{background:var(--green);border-color:var(--green);color:#fff}:root[data-theme=dark] .cal .has{color:#06140b}.cal .tot{grid-column:span 3;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}:root[data-theme=dark] .cal .tot{color:#06101c}
+.rcash{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:end}
+
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-height:44px}input::-webkit-date-and-time-value{text-align:center}.fields>*{min-width:0}.kmeta input{display:block;flex:none}
+.keypad button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.keypad button:active{background:var(--accent);color:#fff}.keypad button:nth-last-child(2){font-size:1.1rem}
+.rboxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rboxes button{aspect-ratio:1/.8;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;font-weight:750;padding:4px}.rboxes button.on{background:var(--accent);color:#fff}:root[data-theme=dark] .rboxes button.on{color:#06101c}.dlall{width:100%;margin:10px 0}
+.rcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.denobtn{align-self:center;min-width:140px;font-size:1.05rem}
+.overlay.deno{padding:0;align-items:stretch!important;background:#0b0d14}.dsheet{width:min(520px,100%);margin:auto;height:100%;overflow:auto;padding:14px 14px 0;color:#f2f4fa}
+.dsheet h3{font-size:1.3rem;margin:4px 0 10px}.drow{display:grid;grid-template-columns:78px 18px 1fr 18px 1.3fr;gap:5px;align-items:center;background:#161a24;border:1px solid #2c3345;border-radius:16px;padding:7px 10px;margin-bottom:8px}.drow span{color:#9aa3b8;font-weight:800;font-size:1.2rem;text-align:center}
+.dn b{display:block;font-size:1.05rem}.dn small{color:#9aa3b8;font-size:.7rem}.drow input,.drow output{background:#1f2533;border:1px solid #2c3345;border-radius:10px;color:#f2f4fa;text-align:center;font-weight:800;font-size:1.1rem;padding:9px 2px;min-width:0}.drow output{color:#b8c0d4;overflow:hidden}
+.dby{text-align:center;color:#9aa3b8;margin:14px 0}.dby b{color:#8f7bff}
+.dfoot{position:sticky;bottom:0;background:#0b0d14;display:flex;gap:8px;align-items:center;padding:10px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid #2c3345}.dfoot>div{flex:1;font-weight:700}.dfoot output{display:block;font-size:1.45rem;font-weight:800}.dfoot .btn.alt{background:transparent;color:#b8c0d4;border-color:#2c3345}
+#print .pb{break-before:page}#print section.pb>.pb:first-of-type{break-before:auto}#print .rcard{break-inside:avoid;border-color:#888}#print h2{font-size:15px;margin:6px 0}
+</style></head><body>
+<header class="top"><div><div class="logo" id="logo">LOGO</div><div><h1 id="cname"></h1><p id="ctag"></p><p id="caddr"></p></div></div></header>
+<div class="wrap"><main id="main"><noscript>JavaScript চালু করুন।</noscript></main></div>
+<nav class="nav" id="nav"></nav><div id="toast" class="hide" role="alert"></div><div id="print"></div>
+<script>
+'use strict';
+const KEY='shs_petrol_manager_v1',DKEY='shs_petrol_drafts',VERSION='2.0';
+const SHIFTS=['A','B','C'];
+const defaults=()=>({schema:2,company:'M/S. SIRAJUL HAQUE & SONS',address:'Nimtala Port Connecting Road, Bandar, Chattogram',tagline:'Finest Petroleum & Lubricants Supplier',logo:'',logoText:'LOGO',
+machines:[{id:'HOBC-5',name:'HOBC-5',fuel:'HOBC',active:true},{id:'HSD-9',name:'HSD-9',fuel:'HSD',active:true},{id:'HSD-10',name:'HSD-10',fuel:'HSD',active:true},{id:'HSD-20',name:'HSD-20',fuel:'HSD',active:true}],
+prices:{HOBC:165,HSD:135,Mobil:660},shifts:{A:['06:00','14:00'],B:['14:00','22:00'],C:['22:00','06:00']},nightDate:'start',
+language:'bn',theme:'light',fontSize:'15',dateFormat:'dmy',timeFormat:'12',shortLimit:10,excessLimit:10,backupDays:1,reminder:'',creator:'',
+pdf:{details:true,sign:true,orientation:'portrait',footer:''},employees:[],pinHash:'',pinSalt:'',reports:{},dips:{},attendance:{},monthSale:{},monthReadings:{},recoveryHash:'',recoverySalt:'',lastBackup:''});
+
+/* ---------- numbers: integer arithmetic, so 40.5 is exactly 40.5 ---------- */
+const BN='০১২৩৪৫৬৭৮৯';
+const clean=v=>String(v??'').replace(/[০-৯]/g,d=>BN.indexOf(d)).replace(/[,\s৳]/g,'');
+const isNum=v=>{const s=clean(v);return /^(\d+(\.\d*)?|\.\d+)$/.test(s)&&Number(s)<=1e10};
+const toNum=v=>{const n=Number(clean(v));return Number.isFinite(n)?n:0};
+const milli=v=>Math.round(toNum(v)*1000),paisa=v=>Math.round(toNum(v)*100);
+const signedPaisa=v=>Math.round((Number(v)||0)*100);
+const divRound=(a,b)=>Math.sign(a)*Math.floor((Math.abs(a)+b/2)/b);
+/* litres x price, rounded half-up to whole taka */
+const lineValue=(fromReading,toReading,price)=>{const q=milli(toReading)-milli(fromReading);return{sale:q/1000,taka:divRound(q*paisa(price),100000)||0}};
+const sumAmounts=rows=>(rows||[]).reduce((a,x)=>a+paisa(x.amount),0)/100;
+
+/* f: {machines:[{id,name,fuel,opening,closing,price,openingMode}], mobil:{...}, collection, expenses, cashAmount} */
+function compute(f,limits){
+  const machines={};let fuel=0;
+  const none={sale:0,taka:0},join=(a,c)=>({sale:(Math.round(a.sale*1000)+Math.round(c.sale*1000))/1000,taka:a.taka+c.taka,sale1:a.sale,taka1:a.taka,sale2:c.sale,taka2:c.taka});
+  /* stock=true: Mobil counts down, meters count up. price2 set = price changed inside this shift, mid = reading at that moment */
+  const row=(x,stock)=>{const part=(from,to,price)=>isNum(from)&&isNum(to)?(stock?lineValue(to,from,price):lineValue(from,to,price)):none;
+    return x.price2===undefined?part(x.opening,x.closing,x.price):join(part(x.opening,x.mid,x.price),part(x.mid,x.closing,x.price2))};
+  for(const m of f.machines){const v=row(m);fuel+=v.taka;machines[m.id]={...v,has:isNum(m.opening)&&isNum(m.closing)}}
+  const mobil=row(f.mobil,true);
+  const ct=sumAmounts(f.collection),et=sumAmounts(f.expenses);
+  const totalP=(fuel+mobil.taka)*100+paisa(ct)-paisa(et),total=totalP/100;
+  const hasCash=isNum(f.cashAmount),diffP=hasCash?paisa(f.cashAmount)-totalP:0;
+  const short=diffP<0&&-diffP>=Math.max(1,paisa(limits.shortLimit))?-diffP/100:0;
+  const excess=diffP>0&&diffP>=Math.max(1,paisa(limits.excessLimit))?diffP/100:0;
+  return{machines,mobil,fuel,ct,et,total,hasCash,short,excess}
+}
+function fuelTotals(r){
+  const o={HOBC:0,HSD:0,litres:{HOBC:0,HSD:0}};
+  for(const[id,x]of Object.entries(r.machines||{})){const t=x.fuel||(id.startsWith('HOBC')?'HOBC':'HSD');o[t]+=Number(x.taka)||0;o.litres[t]+=Number(x.sale)||0}
+  return o
+}
+function aggregate(list){
+  const z={HOBC:0,HSD:0,mobil:0,collection:0,expenses:0,cash:0,short:0,excess:0,total:0,litHOBC:0,litHSD:0,litMobil:0,count:list.length};
+  for(const r of list){const f=fuelTotals(r);z.HOBC+=f.HOBC;z.HSD+=f.HSD;z.litHOBC+=f.litres.HOBC;z.litHSD+=f.litres.HSD;z.litMobil+=Number(r.mobil?.sale)||0;z.mobil+=Number(r.mobil?.taka)||0;
+    z.collection+=signedPaisa(sumAmounts(r.collection));z.expenses+=signedPaisa(sumAmounts(r.expenses));z.cash+=signedPaisa(r.cashAmount);z.short+=signedPaisa(r.short);z.excess+=signedPaisa(r.excess);z.total+=signedPaisa(r.total)}
+  for(const k of['collection','expenses','cash','short','excess','total'])z[k]/=100;
+  return z
+}
+
+/* ---------- dates & shifts ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const rkey=(d,s)=>d+'_'+s;
+const mins=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+function currentShift(now,shifts,nightDate){
+  const t=now.getHours()*60+now.getMinutes();
+  for(const s of SHIFTS){const[a,b]=shifts[s].map(mins);const wraps=b<=a;if(wraps?(t>=a||t<b):(t>=a&&t<b)){let date=iso(now);if(wraps){if(t<b&&nightDate==='start')date=addDays(date,-1);if(t>=a&&nightDate==='end')date=addDays(date,1)}return{date,shift:s}}}
+  return{date:iso(now),shift:'A'}
+}
+const previousSlot=(d,s,night)=>night==='end'?(s==='C'?[addDays(d,-1),'B']:[d,s==='A'?'C':'A']):(s==='A'?[addDays(d,-1),'C']:[d,s==='B'?'A':'B']);
+function previousClosing(reports,d,s,id,night){
+  const r=reports[rkey(...previousSlot(d,s,night))];if(!r)return'';
+  const row=id==='Mobil'?r.mobil:r.machines?.[id];const v=row?.closing;return v===undefined||v===null?'':String(v)
+}
+
+/* ---------- PIN (salted SHA-256; works from a local file) ---------- */
+function sha256(text){
+  const bytes=[...new TextEncoder().encode(text)],bits=bytes.length*8;bytes.push(128);while(bytes.length%64!==56)bytes.push(0);
+  for(let i=7;i>=0;i--)bytes.push(Math.floor(bits/2**(8*i))&255);
+  const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push(n);
+  const frac=x=>((x-Math.floor(x))*4294967296)>>>0,H=P.slice(0,8).map(p=>frac(Math.sqrt(p))),K=P.map(p=>frac(Math.cbrt(p))),rot=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<bytes.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(bytes[o+4*i]<<24)|(bytes[o+4*i+1]<<16)|(bytes[o+4*i+2]<<8)|bytes[o+4*i+3];
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rot(x,7)^rot(x,18)^(x>>>3))+w[i-7]+(rot(y,17)^rot(y,19)^(y>>>10)))|0}
+    let[a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const t1=(h+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+    [a,b,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)>>>0)}
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('')
+}
+
+/* ---------- load, migrate, validate ---------- */
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const num0=v=>Number.isFinite(Number(v))?Number(v):0;
+const numE=v=>v===''||v===undefined||v===null||!Number.isFinite(Number(v))?'':Number(v);
+const text=v=>typeof v==='string'||typeof v==='number'?String(v):'';
+const rowsOf=v=>(Array.isArray(v)?v:[]).filter(isObj).map(x=>({description:text(x.description),amount:num0(x.amount)}));
+function fixReport(k,r){
+  if(!isObj(r)||!isObj(r.machines)||!isObj(r.mobil))throw Error('bad report '+k);
+  const meter=m=>{if(!isObj(m))throw Error('bad machine row');const two=m.price2===undefined?{}:{mid:numE(m.mid),price2:num0(m.price2),sale1:num0(m.sale1),taka1:num0(m.taka1),sale2:num0(m.sale2),taka2:num0(m.taka2)};return{...m,...two,opening:numE(m.opening),closing:numE(m.closing),sale:num0(m.sale),price:num0(m.price),taka:num0(m.taka),openingMode:m.openingMode==='auto'?'auto':'manual'}};
+  const machines={};for(const[id,m]of Object.entries(r.machines))machines[id]={...meter(m),name:text(m.name)||id,fuel:m.fuel==='HOBC'||m.fuel==='HSD'?m.fuel:(id.startsWith('HOBC')?'HOBC':'HSD')};
+  const[date,shift]=k.split('_');
+  const deno={};if(isObj(r.deno))for(const n of[1000,500,200,100,50,20,10,1]){const v=Math.floor(num0(r.deno[n]));if(v>0)deno[n]=v}
+  return{...r,deno:Object.keys(deno).length?deno:null,date,shift,machines,mobil:meter(r.mobil),collection:rowsOf(r.collection),expenses:rowsOf(r.expenses),dutyNames:(Array.isArray(r.dutyNames)?r.dutyNames:[]).map(text),dutyCount:num0(r.dutyCount),
+    cashier:text(r.cashier),shortName:text(r.shortName),cashAmount:num0(r.cashAmount),total:num0(r.total),short:num0(r.short),excess:num0(r.excess),savedAt:text(r.savedAt),history:(Array.isArray(r.history)?r.history:[]).filter(isObj).map(h=>fixReport(k,{...h,history:[]}))}
+}
+function migrate(raw){
+  if(!isObj(raw))throw Error('not an object');
+  const d=defaults(),x={...d,...raw};
+  for(const k of['reports','dips','attendance','prices','shifts','pdf']){if(!isObj(x[k]))throw Error('bad '+k);}
+  if(!Array.isArray(x.employees)||!Array.isArray(x.machines))throw Error('bad list');
+  x.prices={...d.prices,...x.prices};for(const k in d.prices)x.prices[k]=num0(x.prices[k])||d.prices[k];
+  x.pdf={...d.pdf,...x.pdf};
+  const sh={};for(const s of['A','B','C']){const v=x.shifts[s];sh[s]=Array.isArray(v)&&v.length===2&&v.every(t=>/^\d{2}:\d{2}$/.test(t))?v:d.shifts[s]}x.shifts=sh;
+  if(raw.threshold!==undefined&&raw.shortLimit===undefined)x.shortLimit=x.excessLimit=raw.threshold;
+  for(const k of['shortLimit','excessLimit','backupDays'])x[k]=num0(x[k]);
+  x.fontSize=['14','15','17','19'].includes(String(x.fontSize))?String(x.fontSize):'15';
+  if(!/^data:image\//.test(x.logo))x.logo='';
+  x.employees=x.employees.filter(isObj).map(e=>({id:text(e.id),name:text(e.name),role:text(e.role),active:e.active!==false,shift:['A','B','C'].includes(e.shift)?e.shift:'',aliases:Array.isArray(e.aliases)?e.aliases.map(text).filter(Boolean):[]}));
+  x.machines=x.machines.filter(isObj).map(m=>({id:text(m.id),name:text(m.name),fuel:m.fuel==='HOBC'?'HOBC':'HSD',active:m.active!==false}));
+  if(x.pin){x.pinSalt=String(Math.random()).slice(2);x.pinHash=sha256(x.pinSalt+clean(x.pin))}delete x.pin;delete x.threshold;delete x.shiftTimes;
+  const reports={};for(const[k,r]of Object.entries(x.reports)){if(!/^\d{4}-\d{2}-\d{2}_[ABC]$/.test(k))throw Error('bad report '+k);reports[k]=fixReport(k,r)}x.reports=reports;
+  /* the old app could save dip/attendance with an empty date: set those aside, keep them in the file */
+  x.orphans=isObj(x.orphans)?x.orphans:{};
+  const dips={};for(const[k,v]of Object.entries(x.dips)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&isObj(v))dips[k]=Object.fromEntries(Object.entries(v).map(([i,t])=>[i,text(t)]));else x.orphans['dip '+k]=v}x.dips=dips;
+  const att={};for(const[k,v]of Object.entries(x.attendance)){if(/^\d{4}-\d{2}-\d{2}_[ABC]$/.test(k)&&isObj(v))att[k]=Object.fromEntries(Object.entries(v).filter(([,s])=>['Present','Absent','Leave'].includes(s)));else x.orphans['attendance '+k]=v}x.attendance=att;
+  const ms={};if(isObj(x.monthSale))for(const[k,v]of Object.entries(x.monthSale))if(/^\d{4}-\d{2}$/.test(k)&&Number(v)>0)ms[k]=Number(v);x.monthSale=ms;
+  const mr={};if(isObj(x.monthReadings))for(const[k,v]of Object.entries(x.monthReadings))if(/^\d{4}-\d{2}$/.test(k)&&isObj(v)){mr[k]={};for(const[id,p]of Object.entries(v))if(Array.isArray(p))mr[k][id]=[text(p[0]),text(p[1])]}x.monthReadings=mr;
+  x.schema=2;return x
+}
+
+/* monthly pay by litres sold: 5-6 lakh 15,000; each further lakh adds (lakh number) thousand */
+function salaryBase(litres){const k=Math.floor((Number(litres)||0)/100000);if(k<5)return 0;let pay=15000;for(let i=6;i<=k;i++)pay+=i*1000;return pay}
+/* net in taka, rounded only at the end (to paisa) */
+const netPay=(base,units,short,excess)=>(Math.round(base*units*100/30)-Math.round(short*100)+Math.round(excess*100))/100;
+
+/* month meter readings from saved registers: closing of the last shift, opening of the first */
+function meterSpan(list,night){
+  const order=night==='end'?['C','A','B']:['A','B','C'],o={};
+  for(const r of[...list].sort((a,b)=>a.date.localeCompare(b.date)||order.indexOf(a.shift)-order.indexOf(b.shift)))
+    for(const[id,m]of Object.entries(r.machines)){if(!o[id])o[id]={name:m.name,fuel:m.fuel||(id.startsWith('HOBC')?'HOBC':'HSD'),opening:m.opening,sold:0};o[id].closing=m.closing;o[id].sold+=milli(m.sale)}
+  return o
+}
+
+/* ---------- big storage (IndexedDB). localStorage keeps a second copy while it fits ---------- */
+const BIGKEY='shs_petrol_big';let idb=null,pending=0;
+const idbOpen=()=>new Promise(res=>{
+  const t=setTimeout(()=>res(null),3000),done=v=>{clearTimeout(t);res(v)};
+  try{const q=indexedDB.open('shs_petrol',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>done(q.result);q.onerror=()=>done(null)}catch(_){done(null)}
+});
+const idbRun=(mode,f)=>new Promise((res,rej)=>{try{const t=idb.transaction('s',mode),q=f(t.objectStore('s'));t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error)}catch(e){rej(e)}});
+const idbGet=()=>idbRun('readonly',s=>s.get('db'));
+const idbPut=v=>{pending++;return idbRun('readwrite',s=>s.put(v,'db')).finally(()=>pending--)};
+/* newest copy wins; a damaged localStorage copy is set aside if the big store is good */
+async function loadBig(){
+  idb=await idbOpen();let big=null;
+  if(idb)try{const s=await idbGet();if(s)big=migrate(JSON.parse(s))}catch(_){}
+  let local=null,flag=null;try{local=localStorage.getItem(KEY);flag=localStorage.getItem(BIGKEY)}catch(_){}
+  if(big&&(broken||!local||(big.rev||0)>(db.rev||0))){if(broken&&local)try{localStorage.setItem(KEY+'_bad',local)}catch(_){}db=big;broken=''}
+  else if(!big&&flag&&(Number(flag)>(db.rev||0))){broken='বড় storage খোলা যায়নি। Page টা আবার load করুন।'}
+  else if(idb&&local&&!broken)idbPut(JSON.stringify(db)).catch(()=>{});
+  try{navigator.storage?.persist?.()}catch(_){}
+}
+
+/* ---------- state & helpers ---------- */
+let db,broken='';
+try{const s=localStorage.getItem(KEY);db=s?migrate(JSON.parse(s)):defaults()}catch(e){broken=String(e.message||e);db=defaults()}
+const L=(bn,en)=>db.language==='en'?en:bn;
+const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>{n=Number(n)||0;return(n<0?'−':'')+'৳'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2})};
+const lit=n=>(Number(n)||0).toFixed(2);
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fdate=s=>{const[y,m,d]=String(s).split('-');if(!d)return esc(s);return db.dateFormat==='ymd'?`${y}-${m}-${d}`:db.dateFormat==='text'?`${+d} ${MONTHS[m-1]} ${y}`:`${d}/${m}/${y}`};
+const ftime=t=>{if(db.timeFormat==='24')return t;const[h,m]=t.split(':').map(Number);return`${h%12||12}:${pad(m)} ${h<12?'AM':'PM'}`};
+const shiftLabel=s=>`${s} Shift (${ftime(db.shifts[s][0])} – ${ftime(db.shifts[s][1])})`;
+const now=()=>currentShift(new Date(),db.shifts,db.nightDate);
+/* save to disk; on failure keep memory and disk in step */
+function persist(){
+  if(broken)return false;
+  db.rev=Math.max(Date.now(),(db.rev||0)+1);
+  const s=JSON.stringify(db),fail=()=>toast(L('Save হয়নি! Browser-এর জায়গা ভরে গেছে বা storage বন্ধ।','Not saved! Browser storage is full or blocked.'),1);
+  let local=false;try{localStorage.setItem(KEY,s);local=true;localStorage.removeItem(BIGKEY)}catch(_){}
+  if(idb){if(!local)try{localStorage.setItem(BIGKEY,String(db.rev))}catch(_){}idbPut(s).catch(()=>{if(!local)fail()});return true}
+  if(local)return true;
+  fail();try{db=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(_){}return false
+}
+let toastTimer;
+function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='toast'+(err?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='hide',err?5000:2500)}
+function dialog({title,body='',ok='OK',danger,cancel=true}){
+  return new Promise(res=>{const o=document.createElement('div');o.className='overlay';
+    o.innerHTML=`<form class="dialog" role="dialog" aria-modal="true"><h3>${title}</h3><div>${body}</div><div class="row">${cancel?`<button type="button" class="btn alt" data-x>${L('বাতিল','Cancel')}</button>`:''}<button class="btn ${danger?'red':''}">${ok}</button></div></form>`;
+    const done=v=>{o.remove();res(v)};o.firstChild.onsubmit=e=>{e.preventDefault();done(Object.fromEntries($$('[name]',o).map(i=>[i.name,i.value])))};
+    const x=$('[data-x]',o);if(x)x.onclick=()=>done(null);document.body.append(o);($('input',o)||$('button.btn:last-child',o)).focus()})
+}
+const ask=(title,body,ok,danger)=>dialog({title,body,ok:ok||L('হ্যাঁ','Yes'),danger});
+const pinInput=(name,label)=>`<label class="f">${label}<input name="${name}" type="password" inputmode="numeric" autocomplete="off"></label>`;
+const pinOk=p=>sha256(db.pinSalt+clean(p))===db.pinHash;
+async function setPin(){
+  const had=!!db.pinHash;
+  const v=await dialog({title:had?L('PIN পরিবর্তন','Change PIN'):L('PIN সেট করুন','Set a PIN'),ok:L('PIN save করুন','Save PIN'),
+    body:(had?pinInput('old',L('পুরোনো PIN','Current PIN')):'')+pinInput('a',L('নতুন PIN (৪–১২ সংখ্যা)','New PIN (4–12 digits)'))+pinInput('b',L('আবার লিখুন','Repeat new PIN'))});
+  if(!v)return false;
+  if(had&&!pinOk(v.old)){toast(L('পুরোনো PIN ভুল','Current PIN is wrong'),1);return false}
+  if(!/^\d{4,12}$/.test(clean(v.a))||clean(v.a)!==clean(v.b)){toast(L('দুই ঘরে একই ৪–১২ সংখ্যার PIN দিন','Enter the same 4–12 digit PIN twice'),1);return false}
+  db.pinSalt=String(Math.random()).slice(2);db.pinHash=sha256(db.pinSalt+clean(v.a));
+  if(!persist())return false;
+  await newRecovery();
+  return true
+}
+async function newRecovery(){
+  const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e8).padStart(8,'0');db.recoverySalt=String(Math.random()).slice(2);db.recoveryHash=sha256(db.recoverySalt+code);
+  if(!persist())return;
+  await dialog({title:L('Recovery code লিখে রাখুন','Write down your recovery code'),body:`<p class="code" id="rcode">${code}</p><p class="muted">${L('PIN ভুলে গেলে শুধু এই code দিয়ে ঢোকা যাবে। খাতায় লিখে রাখুন। এটি আর দেখানো হবে না।','If you forget the PIN this code is the only way in. It is shown once.')}</p>`,ok:L('লিখে রেখেছি','I wrote it down'),cancel:false});
+}
+async function verifyPin(){
+  if(!db.pinHash)return setPin();
+  const v=await dialog({title:L('PIN দিন','Enter PIN'),body:pinInput('p','PIN'),ok:L('যাচাই করুন','Verify')});
+  if(!v)return false;if(!pinOk(v.p)){toast(L('ভুল PIN','Wrong PIN'),1);return false}return true
+}
+/* PIN -> verify -> confirm, in that order */
+async function protectedDelete(what){
+  if(!db.pinHash){toast(L('Delete করার আগে PIN সেট করুন','Set a PIN before deleting'));if(!await setPin())return false}
+  const v=await dialog({title:L('PIN দিন','Enter PIN'),body:pinInput('p','PIN'),ok:L('যাচাই করুন','Verify')});
+  if(!v)return false;if(!pinOk(v.p)){toast(L('ভুল PIN। কিছু মোছা হয়নি।','Wrong PIN. Nothing was deleted.'),1);return false}
+  return !!await ask(L('নিশ্চিত Delete?','Confirm delete'),`<p>${what}</p><p class="muted">${L('মুছলে আর ফিরিয়ে আনা যাবে না।','This cannot be undone.')}</p>`,'Delete',true)
+}
+function download(name,text,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function printDoc(title,sub,body,orient){
+  const p=$('#print'),o=db.pdf;
+  p.innerHTML=`<style>@page{size:A4 ${(orient||o.orientation)==='landscape'?'landscape':'portrait'};margin:12mm}</style><div class="ph">${db.logo?`<img alt="" src="${esc(db.logo)}">`:''}<h2>${esc(db.company)}</h2><div>${esc(db.tagline)}</div><div>${esc(db.address)}</div></div><h3>${title}</h3><p>${sub}</p>${body}${o.sign?`<div class="sign"><span>Cashier</span><span>Manager</span><span>Owner</span></div>`:''}<p>${esc(o.footer)}</p>`;
+  const old=document.title;document.title=title.replace(/<[^>]+>/g,'')+' '+sub.replace(/<[^>]+>/g,'');
+  setTimeout(()=>{window.print();document.title=old},50)
+}
+const table=(head,rows,foot)=>`<div class="scroll"><table><thead><tr>${head.map((h,i)=>`<th class="${i?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`).join('')}${foot?`<tr class="tot">${foot.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`:''}</tbody></table></div>`;
+const field=(label,input)=>`<label class="f">${label}${input}</label>`;
+const options=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`).join('');
+
+/* picker: apply at once. Keyboard: apply on Enter or when leaving the box */
+function onDate(el,apply){
+  let typing=false;const run=()=>{typing=false;if(el.value&&!el.value.startsWith('0'))apply({target:el})};
+  el.addEventListener('keydown',e=>{if(/^\d$|^Arrow(Up|Down)$/.test(e.key))typing=true;if(e.key==='Enter')run()});
+  el.addEventListener('change',()=>{if(!typing)run()});el.addEventListener('blur',()=>setTimeout(()=>{if(typing&&el.isConnected)run()}))
+}
+/* ---------- navigation ---------- */
+const views={},actions={};
+let page='home',dirty=false,locked=true;
+async function go(p){
+  if(dirty&&page!=='register'&&!await ask(L('Save না করা তথ্য আছে','Unsaved changes'),L('Save না করেই চলে যাবেন?','Leave without saving?')))return false;
+  dirty=false;page=p;if(p==='settings'&&typeof stab!=='undefined')stab='';render();window.scrollTo(0,0);return true
+}
+function applyLook(){
+  const r=document.documentElement;r.dataset.theme=db.theme;r.style.fontSize=db.fontSize+'px';r.lang=db.language;
+  $('#logo').innerHTML=db.logo?`<img alt="Logo" src="${esc(db.logo)}">`:esc(db.logoText);$('#cname').textContent=db.company;$('#caddr').textContent=db.address;$('#ctag').textContent=db.tagline;
+  $('#nav').innerHTML=[['home',L('হোম','Home')],['reports',L('রিপোর্ট','Report')],['settings',L('সেটিংস','Settings')]].map(([p,t])=>`<button data-act="go" data-p="${p}" class="${(p===page||(p==='home'&&['register','dip','att'].includes(page)))?'on':''}">${t}</button>`).join('')
+}
+function render(){$$('.bar,.keypad').forEach(e=>e.remove());applyLook();$('header').classList.toggle('hide',page==='rough'&&!locked);if(locked)return lockView($('#main'));views[page]($('#main'))}
+function lockView(m){
+  $('#nav').innerHTML='';$$('.bar,.keypad').forEach(e=>e.remove());
+  if(!db.pinHash){m.innerHTML=`<div class="card lock"><h2>${L('প্রথমে PIN সেট করুন','Set a PIN first')}</h2><p class="muted">${L('অ্যাপে ঢুকতে, রিপোর্ট মুছতে বা বদলাতে এই PIN লাগবে।','The PIN is needed to open the app and to delete or edit reports.')}</p><button class="btn" data-act="firstPin">${L('PIN সেট করুন','Set PIN')}</button></div>`;return}
+  if($('#lockpin'))return;
+  m.innerHTML=`<form class="card lock" id="lockform"><h2>${L('PIN দিয়ে ঢুকুন','Enter PIN')}</h2><input id="lockpin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><button class="btn">${L('খুলুন','Unlock')}</button>${db.recoveryHash?`<button type="button" class="btn alt" data-act="forgot">${L('PIN ভুলে গেছি','Forgot PIN')}</button>`:''}</form>`;
+  $('#lockform').onsubmit=e=>{e.preventDefault();if(!pinOk($('#lockpin').value)){$('#lockpin').value='';return toast(L('ভুল PIN','Wrong PIN'),1)}locked=false;m.innerHTML='';unlock();if(!db.recoveryHash)newRecovery()}
+}
+/* put the unsaved screen back exactly as it was */
+function unlock(){if(!stash)return render();$('#main').replaceChildren(...stash);stash=null;applyLook()}
+actions.firstPin=async()=>{if(await setPin()){locked=false;render()}};
+actions.forgot=async()=>{const v=await dialog({title:'Recovery code',body:`<label class="f">8 ${L('সংখ্যার code','digit code')}<input name="c" inputmode="numeric"></label>`});if(!v)return;
+  if(sha256(db.recoverySalt+clean(v.c))!==db.recoveryHash)return toast(L('Code মেলেনি','Code does not match'),1);
+  const old=db.pinHash;db.pinHash='';if(await setPin()){locked=false;$('#main').innerHTML='';unlock()}else db.pinHash=old};
+/* lock again after 5 minutes in the background */
+let hiddenAt=0,stash=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&!locked&&Date.now()-hiddenAt>3e5){if(dirty)stash=[...$('#main').childNodes];locked=true;$$('.overlay').forEach(o=>o.remove());render()}});
+actions.go=el=>go(el.dataset.p);
+views.home=m=>{
+  const n=now(),warn=[];
+  const has=Object.keys(db.reports).length+Object.keys(db.dips).length+Object.keys(db.attendance).length;
+  if(db.backupDays>0&&has&&(!db.lastBackup||(Date.now()-new Date(db.lastBackup))/864e5>=db.backupDays))warn.push(`${L('Backup নেওয়ার সময় হয়েছে।','Backup is due.')} <button class="btn sm" data-act="backup">Download Backup</button>`);
+  if(db.reminder)warn.push(esc(db.reminder));
+  m.innerHTML=warn.map(w=>`<div class="warn">${w}</div>`).join('')+`<p class="card">${L('এখন চলছে','Now running')}: <b>${fdate(n.date)}, ${shiftLabel(n.shift)}</b> — ${db.reports[rkey(n.date,n.shift)]?L('Save করা আছে','saved'):L('এখনো save হয়নি','not saved yet')}</p><div class="tiles">${[['register','Daily Register Book',L('তেল বিক্রি, জমা, খরচ ও ক্যাশ','Fuel sale, collection, expenses and cash')],['dip','Daily Dip Stock Register',L('A Shift-এর Opening Dip','Opening dip of A Shift')],['att','Attendance Register',L('Shift অনুযায়ী হাজিরা','Shift-wise attendance')],['rough',L('রাফ হিসাব','Rough Calculation'),L('Report-এ যায় না','Not added to reports')]].map(([p,t,s])=>`<button class="tile" data-act="go" data-p="${p}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`
+};
+const head=title=>`<div class="head"><h2>${title}</h2><button class="btn alt sm" data-act="go" data-p="home">${L('ফিরে যান','Back')}</button></div>`;
+
+/* ---------- Daily Register. Unsaved typing is kept as a draft per date+shift ---------- */
+let reg=null;
+let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){}
+function saveDrafts(){try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){}}
+const str=v=>v===undefined||v===null?'':String(v);
+function openingFor(id){return{opening:previousClosing(db.reports,reg.date,reg.shift,id,db.nightDate),openingMode:'auto'}}
+function loadReg(date,shift){
+  const k=rkey(date,shift),saved=db.reports[k],draft=drafts[k];
+  reg={date,shift,saved:!!saved,editing:!saved,restored:false,typed:false};
+  if(draft&&(!saved||draft.base===saved.savedAt)){Object.assign(reg,JSON.parse(JSON.stringify(draft.data)),{editing:true,restored:true,typed:true})}
+  else if(saved){
+    reg.machines=Object.entries(saved.machines).map(([id,x])=>({id,name:x.name,fuel:x.fuel,price:x.price,opening:str(x.opening),closing:str(x.closing),openingMode:x.openingMode||'manual',...(x.price2===undefined?{}:{mid:str(x.mid),price2:x.price2})}));
+    const b=saved.mobil;reg.mobil={price:b.price,opening:str(b.opening),closing:str(b.closing),openingMode:b.openingMode||'manual',...(b.price2===undefined?{}:{mid:str(b.mid),price2:b.price2})};
+    reg.split=!!saved.split;
+    reg.collection=saved.collection.map(x=>({...x}));reg.expenses=saved.expenses.map(x=>({...x}));
+    reg.cashier=saved.cashier||'';reg.cashAmount=str(saved.cashAmount);reg.shortName=saved.shortName||'';reg.duty=saved.dutyNames.join('\n');reg.legacyDuty=saved.dutyNames.length?0:saved.dutyCount||0;reg.deno=saved.deno?{...saved.deno}:null
+  }else{
+    reg.machines=db.machines.filter(m=>m.active).map(m=>({id:m.id,name:m.name,fuel:m.fuel,price:db.prices[m.fuel],closing:'',...openingFor(m.id)}));
+    reg.mobil={price:db.prices.Mobil,closing:'',...openingFor('Mobil')};
+    Object.assign(reg,{split:false,collection:[],expenses:[],cashier:'',cashAmount:'',shortName:'',duty:'',deno:null})
+  }
+  if(!reg.saved&&!reg.split){
+    reg.mobil.price=db.prices.Mobil;
+    reg.machines=db.machines.filter(m=>m.active).map(m=>({...(reg.machines.find(x=>x.id===m.id)||{closing:'',...openingFor(m.id)}),id:m.id,name:m.name,fuel:m.fuel,price:db.prices[m.fuel]}))
+  }
+  /* untouched auto openings follow the previous shift */
+  if(!reg.saved)for(const[m,id]of[...reg.machines.map(m=>[m,m.id]),[reg.mobil,'Mobil']])if(m.openingMode==='auto')Object.assign(m,openingFor(id))
+}
+function keepDraft(){
+  reg.typed=true;const{date,shift,saved,editing,restored,typed,...data}=reg;
+  drafts[rkey(date,shift)]={base:saved?db.reports[rkey(date,shift)].savedAt:null,data};saveDrafts()
+}
+const names=()=>reg.duty.split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean);
+const hisFor=()=>db.employees.filter(e=>e.active!==false);
+function personField(key,val,ro){
+  const list=hisFor();
+  if(!list.length)return`<input data-reg="${key}" value="${esc(val)}" ${ro} aria-label="${key}" placeholder="${L('নাম','Name')}">`;
+  const names_=list.map(e=>e.name);if(val&&!names_.includes(val))names_.push(val);
+  return`<select data-reg="${key}" ${ro} aria-label="${key}">${options([['',L('নাম বাছুন','Choose name')],...names_.map(n=>[n,n])],val)}</select>`
+}
+views.register=m=>{
+  if(!reg){const n=now();loadReg(n.date,n.shift)}
+  const ro=reg.editing?'':'disabled';
+  const inp=(path,val,extra='')=>`<input data-reg="${path}" value="${esc(val)}" inputmode="decimal" autocomplete="off" ${ro} ${extra}>`;
+  const meterRow=(x,path,id,label,cls)=>`<div class="kr ${cls}"><div class="kn">${label}</div>
+    <div>${inp(path+'.closing',x.closing,`aria-label="${label} closing"`)}</div>
+    <div>${inp(path+'.opening',x.opening,`aria-label="${label} opening" ${x.openingMode==='auto'?'readonly':''}`)}</div>
+    <div class="kv" data-sale="${esc(id)}"></div><div class="kv" data-taka="${esc(id)}"></div></div>`;
+  const list=(type,title,cls)=>`<div class="ks ${cls}"><div class="kh"><b>${title} :=</b>${reg.editing?`<button class="btn sm alt" data-act="addRow" data-type="${type}">+ Add</button>`:''}</div>
+    ${reg[type].map((x,i)=>`<div class="kl"><span>${i+1}</span><input data-reg="${type}.${i}.description" value="${esc(x.description)}" placeholder="Description" ${ro}>${inp(`${type}.${i}.amount`,x.amount,'placeholder="৳" class="amt"')}${reg.editing?`<button class="x" data-act="delRow" data-type="${type}" data-i="${i}" aria-label="Remove row">✕</button>`:'<span></span>'}</div>`).join('')}
+    <div class="kt"><span>${title} Total</span><b data-total="${type}"></b></div></div>`;
+  const onDuty=names();
+  const rowSet=part=>{
+    const one=(x,path,id,label,cls)=>{
+      if(!part)return meterRow(x,path,id,label,cls);
+      const first=part===1;
+      return`<div class="kr ${cls}"><div class="kn">${label}</div>
+      <div>${inp(path+(first?'.mid':'.closing'),first?x.mid:x.closing,`aria-label="${label} ${first?'reading at price change':'closing'}"`)}</div>
+      <div>${first?inp(path+'.opening',x.opening,`aria-label="${label} opening" ${x.openingMode==='auto'?'readonly':''}`):`<span class="kv" data-mid="${path}">${esc(x.mid)}</span>`}</div>
+      <div class="kv" data-sale="${esc(id)}|${part}"></div><div class="kv" data-taka="${esc(id)}|${part}"></div></div>`};
+    const price=f=>money(f==='Mobil'?(part===1?reg.mobil.price:reg.mobil.price2):reg.machines.find(x=>x.fuel===f)?.[part===1?'price':'price2']);
+    return(part?`<div class="ks"><b>${part===1?L('আগের দাম (বদলের আগে)','Old price'):L('নতুন দাম (বদলের পরে)','New price')}</b><small>HOBC ${price('HOBC')} · HSD ${price('HSD')} · Mobil ${price('Mobil')}</small></div>`:'')
+      +reg.machines.map((x,i)=>one(x,'machines.'+i,x.id,esc(x.name),x.fuel)).join('')+'<div class="kr gap"></div>'+one(reg.mobil,'mobil','Mobil','Lube','Mobil')};
+  const splitBar=reg.editing?`<div class="ks"><button type="button" class="btn alt sm" data-act="${reg.split?'splitOff':'pricePick'}" ${reg.split?'':'data-split="1"'}>${reg.split?L('দুই হিসাব বাতিল','Remove price change'):L('এই Shift-এ দাম বদল হয়েছে','Price changed in this shift')}</button>${reg.split?`<small class="muted">${L('আগের দামের Closing ঘরে দাম বদলের সময়ের (রাত ১২টা) reading লিখুন','In the old-price Closing boxes type the reading at the time of the change')}</small>`:''}</div>`:'';
+  m.innerHTML=`<div class="head pad">${head('Daily Register Book')}</div>
+  ${reg.saved&&!reg.editing?`<div class="note">${L('এই Shift save করা আছে। বদলাতে হলে “Edit” চাপুন (PIN লাগবে)।','This shift is saved. “Edit” needs the PIN.')}</div>`:''}
+  ${reg.saved&&reg.editing?`<div class="warn">${L('আপনি save করা রিপোর্ট বদলাচ্ছেন। আগের হিসাব history-তে থাকবে।','You are editing a saved report. The old version stays in history.')}</div>`:''}
+  ${reg.restored?`<div class="note">${L('Save না করা আগের লেখা ফিরিয়ে আনা হয়েছে।','Your unsaved entry was restored.')} <button class="btn alt sm" data-act="discard">${L('ফেলে দিন','Discard')}</button></div>`:''}
+  <div class="khata">
+    <div class="ktitle"><b>${esc(db.company)}</b><small>${esc(db.address)}</small></div>
+    <div class="kmeta"><span class="month">${MONTHS[+reg.date.slice(5,7)-1]}</span><select id="rs" aria-label="Shift">${options(SHIFTS.map(s=>[s,s+' - SHIFT']),reg.shift)}</select><input type="date" id="rd" value="${reg.date}" aria-label="Date"></div>
+    <div class="kr khead"><div>Machine</div><div>Closing</div><button type="button" data-act="openPick" ${ro}>Opening<small>${manualMode()?'Manual':'Auto'} ▾</small></button><div>Sale</div><button type="button" data-act="pricePick" ${ro}>Taka<small>${L('দাম','Price')} ▾</small></button></div>
+    ${reg.split?rowSet(1)+rowSet(2):rowSet(0)}
+    ${splitBar}
+    ${list('collection','Collection','')}
+    ${list('expenses','Expenses','pink')}
+    <div class="ks"><button type="button" class="btn alt denobtn" data-act="deno" ${ro}>Deno</button><div class="kcash">${personField('cashier',reg.cashier,ro)}<b>CASH :=</b>${inp('cashAmount',reg.cashAmount,'aria-label="Cash amount" placeholder="৳"')}</div><div id="diff" role="status"></div>
+      <div id="shortBox" class="kshort"><span>যে ব্যক্তির নামে Short</span>${personField('shortName',reg.shortName,ro)}</div></div>
+    <div class="ks"><div class="kworkers" id="workerLine"></div>
+      ${reg.editing&&hisFor().length?`<div class="chips">${hisFor().map(e=>`<button type="button" data-act="chip" data-n="${esc(e.name)}" class="${onDuty.includes(e.name)?'on':''}">${esc(e.name)}</button>`).join('')}</div>`:''}
+      ${reg.editing?`<textarea data-reg="duty" rows="2" aria-label="Workers" placeholder="${L('ডিউটি করা কর্মীদের নাম, প্রতি লাইনে একজন','Workers on duty, one per line')}">${esc(reg.duty)}</textarea>`:''}<b id="dutyCount"></b></div>
+  </div>
+  <div class="row pad">${reg.editing?`<button class="btn" data-act="saveReg">Save Register</button>${reg.saved?`<button class="btn alt" data-act="discard">${L('Edit বাতিল','Cancel edit')}</button>`:''}`:`<button class="btn" data-act="editReg">Edit</button>`}
+  <button class="btn alt" data-act="printReg" data-d="${reg.date}" data-s="${reg.shift}">Print / PDF</button></div>`;
+  document.body.insertAdjacentHTML('beforeend',`<div class="bar"><span>Total</span><output data-total="grand"></output></div>`);
+  onDate($('#rd'),e=>{if(e.target.value===reg.date)return;loadReg(e.target.value,reg.shift);render()});
+  $('#rs').onchange=e=>{loadReg(reg.date,e.target.value);render()};
+  calc()
+};
+actions.chip=el=>{const n=el.dataset.n,list=names(),i=list.indexOf(n);i<0?list.push(n):list.splice(i,1);reg.duty=list.join('\n');$('[data-reg=duty]').value=reg.duty;el.classList.toggle('on',i<0);keepDraft();calc()};
+const manualMode=()=>[...reg.machines,reg.mobil].some(x=>x.openingMode==='manual');
+/* Opening heading: Automatic (locked, from previous shift) or Manual (type in the boxes), for every row */
+actions.openPick=async()=>{
+  const manual=manualMode(),opt=(v,on,t,s)=>`<label class="pick"><input type="radio" name="mode_${v}" data-v="${v}" ${on?'checked':''}> ${t}<small>${s}</small></label>`;
+  const p=dialog({title:'Opening',ok:'OK',body:opt('auto',!manual,'Automatic',L('আগের Shift-এর Closing নিজে বসবে','Previous closing fills itself'))+opt('manual',manual,'Manual',L('Opening ঘরে নিজে লিখবেন','Type in the Opening boxes'))});
+  const radios=$$('.overlay [data-v]');let chosen=manual?'manual':'auto';radios.forEach(r=>r.onchange=()=>{radios.forEach(o=>o.checked=o===r);chosen=r.dataset.v});
+  if(!await p)return;
+  for(const[x,id]of[...reg.machines.map(m=>[m,m.id]),[reg.mobil,'Mobil']]){if(chosen==='manual')x.openingMode='manual';else Object.assign(x,openingFor(id))}
+  keepDraft();render()
+};
+/* Taka: change prices */
+actions.pricePick=async el=>{
+  if(reg.split||el?.dataset.split)return splitPick();
+  const editingOld=reg.saved;const cur=f=>{if(!editingOld)return db.prices[f];return f==='Mobil'?reg.mobil.price:(reg.machines.find(m=>m.fuel===f)?.price??db.prices[f])};
+  const v=await dialog({title:L('দাম (প্রতি লিটার)','Price per litre'),ok:'Save',body:['HOBC','HSD','Mobil'].map(f=>field(`${f} ৳`,`<input name="${f}" inputmode="decimal" value="${cur(f)}">`)).join('')+`<p class="muted">${editingOld?L('শুধু এই রিপোর্টে বদলাবে।','Changes this report only.'):L('এখন থেকে নতুন হিসাবে লাগবে। পুরোনো রিপোর্ট বদলাবে না।','Applies to new entries. Saved reports do not change.')}</p>`});
+  if(!v)return;const p={};for(const f of['HOBC','HSD','Mobil']){if(!isNum(v[f])||toNum(v[f])<=0)return toast(L('সঠিক দাম লিখুন','Enter a valid price'),1);p[f]=toNum(v[f])}
+  if(!editingOld){db.prices=p;if(!persist())return}
+  reg.machines.forEach(m=>m.price=p[m.fuel]);reg.mobil.price=p.Mobil;keepDraft();render()
+};
+async function splitPick(){
+  const F=['HOBC','HSD','Mobil'],cur=(f,k)=>{const x=f==='Mobil'?reg.mobil:reg.machines.find(m=>m.fuel===f);return x?.[k]??x?.price??db.prices[f]};
+  const box=(n,v)=>`<input name="${n}" inputmode="decimal" value="${v}">`;
+  const v=await dialog({title:L('দাম বদল — দুইটি দাম','Price change'),ok:'OK',body:F.map(f=>`<div class="fields">${field(`${f} ${L('আগের দাম','old')}`,box('a'+f,cur(f,'price')))}${field(`${f} ${L('নতুন দাম','new')}`,box('b'+f,cur(f,'price2')))}</div>`).join('')});
+  if(!v)return;const a={},b={};
+  for(const f of F){if([v['a'+f],v['b'+f]].some(x=>!isNum(x)||toNum(x)<=0))return toast(L('সঠিক দাম লিখুন','Enter a valid price'),1);a[f]=toNum(v['a'+f]);b[f]=toNum(v['b'+f])}
+  if(!reg.saved){db.prices={...b};if(!persist())return}
+  for(const[x,f]of[...reg.machines.map(m=>[m,m.fuel]),[reg.mobil,'Mobil']]){x.price=a[f];x.price2=b[f];x.mid=x.mid??''}
+  reg.split=true;keepDraft();render()
+}
+actions.splitOff=async()=>{
+  if(!await ask(L('দুই হিসাব বাতিল করবেন?','Remove the price change?'),L('দাম বদলের সময়ের reading মুছে যাবে, নতুন দাম থাকবে।','The mid readings are removed and the new price stays.')))return;
+  for(const x of[...reg.machines,reg.mobil]){x.price=x.price2;delete x.price2;delete x.mid}
+  reg.split=false;keepDraft();render()
+};
+function calc(){
+  const c=compute(reg,db),old=db.reports[rkey(reg.date,reg.shift)];
+  if(!reg.editing&&old){Object.assign(c,{total:old.total,short:old.short,excess:old.excess,mobil:old.mobil});c.machines=old.machines}
+  const fmt=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('en-US');
+  for(const x of[...reg.machines,{id:'Mobil'}]){const v=x.id==='Mobil'?c.mobil:c.machines[x.id];
+    for(const part of reg.split?[1,2]:[0]){const key=CSS.escape(part?x.id+'|'+part:x.id),sale=part?v['sale'+part]:v.sale,taka=part?v['taka'+part]:v.taka;
+      $(`[data-sale="${key}"]`).textContent=lit(sale);const t=$(`[data-taka="${key}"]`);t.textContent=fmt(taka||0);t.classList.toggle('redt',sale<0)}}
+  if(reg.split){reg.machines.forEach((x,i)=>{const e=$(`[data-mid="machines.${i}"]`);if(e)e.textContent=x.mid??''});$('[data-mid=mobil]').textContent=reg.mobil.mid??''}
+  $('[data-total=collection]').textContent=money(c.ct);$('[data-total=expenses]').textContent=money(c.et);$('[data-total=grand]').textContent=money(c.total);
+  const d=$('#diff');d.className='diff'+(c.short?' short':c.excess?' excess':' hide');d.textContent=c.short?'Short '+money(c.short):c.excess?'Excess '+money(c.excess):'';
+  $('#shortBox').classList.toggle('hide',!c.short);
+  const list=names(),n=list.length||reg.legacyDuty||0;$('#workerLine').textContent=list.length?'# '+list.join(' / ')+' #':'';$('#dutyCount').textContent=L(`মোট ডিউটি করেছে: ${n} জন`,`Total on duty: ${n}`)
+}
+document.addEventListener('change',e=>{if(e.target.matches('select[data-reg]')&&reg){reg[e.target.dataset.reg]=e.target.value;e.target.classList.remove('bad');keepDraft();calc()}});
+document.addEventListener('input',e=>{
+  const p=e.target.dataset.reg;if(!p||!reg||e.target.tagName==='SELECT')return;
+  const parts=p.split('.'),last=parts.pop(),obj=parts.reduce((o,k)=>o[k],reg);obj[last]=e.target.value;e.target.classList.remove('bad');
+  keepDraft();calc()
+});
+actions.addRow=el=>{reg[el.dataset.type].push({description:'',amount:''});keepDraft();render();$(`[data-reg="${el.dataset.type}.${reg[el.dataset.type].length-1}.description"]`).focus()};
+actions.delRow=async el=>{const t=el.dataset.type,i=+el.dataset.i,x=reg[t][i];if((x.description||x.amount)&&!await ask(L('Row মুছবেন?','Remove row?'),esc(`${x.description} ${x.amount}`),'Delete',true))return;reg[t].splice(i,1);keepDraft();render()};
+actions.editReg=async()=>{if(await verifyPin()){reg.editing=true;render()}};
+actions.discard=()=>{delete drafts[rkey(reg.date,reg.shift)];saveDrafts();loadReg(reg.date,reg.shift);render()};
+function validate(){
+  const errs=[],bad=p=>{const e=$(`[data-reg="${p}"]`);if(e)e.classList.add('bad');return e};
+  reg.machines.forEach((x,i)=>{let ok=true;for(const k of['closing','opening'])if(!isNum(x[k])){bad(`machines.${i}.${k}`);ok=false;errs.push(k==='opening'?L(`${x.name}: উপরের “Opening”-এ চাপ দিয়ে Manual বেছে reading লিখুন`,`${x.name}: tap the Opening heading and choose Manual`):L(`${x.name}: Closing লিখুন`,`${x.name}: enter closing`))}
+    if(ok&&milli(x.closing)<milli(x.opening)){bad(`machines.${i}.closing`);errs.push(L(`${x.name}: Closing, Opening-এর চেয়ে কম`,`${x.name}: closing is lower than opening`))}});
+  if(reg.split){reg.machines.forEach((x,i)=>{if(!isNum(x.mid)){bad(`machines.${i}.mid`);errs.push(L(`${x.name}: দাম বদলের সময়ের reading লিখুন`,`${x.name}: enter the reading at the price change`))}
+    else if(isNum(x.opening)&&isNum(x.closing)&&(milli(x.mid)<milli(x.opening)||milli(x.mid)>milli(x.closing))){bad(`machines.${i}.mid`);errs.push(L(`${x.name}: দাম বদলের reading, Opening ও Closing-এর মাঝে হতে হবে`,`${x.name}: mid reading must be between opening and closing`))}})}
+  const b=reg.mobil;
+  if(reg.split&&(b.opening!==''||b.closing!==''||b.mid!=='')){if(!isNum(b.mid)){bad('mobil.mid');errs.push(L('Mobil: দাম বদলের সময়ের reading লিখুন','Mobil: enter the reading at the price change'))}
+    else if(isNum(b.opening)&&isNum(b.closing)&&(milli(b.mid)>milli(b.opening)||milli(b.mid)<milli(b.closing))){bad('mobil.mid');errs.push(L('Mobil: দাম বদলের reading, Opening ও Closing-এর মাঝে হতে হবে','Mobil: mid reading must be between opening and closing'))}}
+  if(b.opening!==''||b.closing!==''){let ok=true;for(const k of['closing','opening'])if(!isNum(b[k])){bad('mobil.'+k);ok=false;errs.push(L(`Mobil: ${k} লিখুন`,`Mobil: enter ${k}`))}
+    if(ok&&milli(b.closing)>milli(b.opening)){bad('mobil.closing');errs.push(L('Mobil: Closing, Opening-এর চেয়ে বেশি। নতুন মাল ঢুকলে Opening বাড়িয়ে লিখুন।','Mobil: closing is higher than opening. If stock arrived, raise the opening.'))}}
+  for(const t of['collection','expenses'])reg[t].forEach((x,i)=>{if((x.description||x.amount!=='')&&!isNum(x.amount)){bad(`${t}.${i}.amount`);errs.push(L(`${t} row ${i+1}: টাকার অঙ্ক লিখুন`,`${t} row ${i+1}: enter a valid amount`))}});
+  if(!isNum(reg.cashAmount)){bad('cashAmount');errs.push(L('Cash Amount লিখুন (না থাকলে 0)','Enter the cash amount (0 if none)'))}
+  if(!errs.length&&compute(reg,db).short&&!reg.shortName.trim()){bad('shortName');errs.push(L('যে ব্যক্তির নামে Short, তার নাম লিখুন','Enter who the short is recorded against'))}
+  return errs
+}
+actions.saveReg=async()=>{
+  const errs=validate();
+  if(errs.length){await dialog({title:L('Save হয়নি','Not saved'),body:errs.map(e=>`<p>${esc(e)}</p>`).join(''),cancel:false});$('.bad')?.focus();return}
+  const k=rkey(reg.date,reg.shift),old=db.reports[k];
+  if(old&&!reg.saved){toast(L('এই Shift আগেই save হয়েছে (অন্য tab থেকে)। আবার খুলুন।','This shift was already saved in another tab. Reopen it.'),1);return}
+  const c=compute(reg,db),cur=currentShift(new Date(),db.shifts,db.nightDate);
+  if(!old&&reg.date>cur.date&&!await ask(L('ভবিষ্যতের তারিখ','Future date'),fdate(reg.date)+L(' — তবুও save করবেন?',' — save anyway?')))return;
+  const big=reg.machines.filter(x=>c.machines[x.id].sale>10000);
+  if(big.length&&!await ask(L('Sale অস্বাভাবিক বেশি','Unusually large sale'),big.map(x=>`<p>${esc(x.name)}: <b>${lit(c.machines[x.id].sale)} L</b></p>`).join('')+`<p>${L('Reading ঠিক আছে?','Are the readings right?')}</p>`,L('ঠিক আছে, save','Yes, save')))return;
+  const two=(x,v)=>reg.split?{mid:x.mid===''?'':toNum(x.mid),price2:x.price2,sale1:v.sale1,taka1:v.taka1,sale2:v.sale2,taka2:v.taka2}:{};
+  const machines={};reg.machines.forEach(x=>machines[x.id]={name:x.name,fuel:x.fuel,opening:toNum(x.opening),closing:toNum(x.closing),sale:c.machines[x.id].sale,price:x.price,taka:c.machines[x.id].taka,openingMode:x.openingMode,...two(x,c.machines[x.id])});
+  const b=reg.mobil,hasM=b.opening!=='';
+  const rows=t=>reg[t].filter(x=>x.description||x.amount!=='').map(x=>({description:x.description.trim(),amount:toNum(x.amount)}));
+  const dn=names(),history=old?[...(old.history||[]),{...old,history:undefined}]:[];
+  db.reports[k]={date:reg.date,shift:reg.shift,machines,mobil:{opening:hasM?toNum(b.opening):'',closing:hasM?toNum(b.closing):'',sale:c.mobil.sale,price:b.price,taka:c.mobil.taka,openingMode:b.openingMode,...two(b,c.mobil)},
+    split:!!reg.split,
+    collection:rows('collection'),expenses:rows('expenses'),cashier:reg.cashier.trim(),cashAmount:toNum(reg.cashAmount),total:c.total,short:c.short,excess:c.excess,shortName:c.short?reg.shortName.trim():'',
+    deno:reg.deno||null,dutyNames:dn,dutyCount:dn.length||reg.legacyDuty||0,savedAt:new Date().toISOString(),history};
+  if(!persist())return;
+  delete drafts[k];saveDrafts();loadReg(reg.date,reg.shift);render();toast(L('Register save হয়েছে','Register saved'));
+  await warnNext(db.reports[k])
+};
+async function warnNext(r){
+  const next=Object.values(db.reports).find(n=>rkey(...previousSlot(n.date,n.shift,db.nightDate))===rkey(r.date,r.shift));if(!next)return;
+  const rows=Object.entries(r.machines).map(([id,m])=>[m.name,m.closing,next.machines[id]]);
+  if(next.mobil.openingMode==='auto')rows.push(['Mobil',r.mobil.closing,next.mobil]);
+  const bad=rows.filter(([,c,n])=>n&&c!==''&&n.opening!==''&&milli(c)!==milli(n.opening));
+  if(bad.length)await dialog({title:L('পরের Shift মিলছে না','Next shift does not match'),cancel:false,body:`<p>${fdate(next.date)} — ${next.shift} Shift</p>`+bad.map(([name,c,n])=>`<p>${esc(name)}: Closing <b>${c}</b>, ${L('পরের','next')} Opening <b>${n.opening}</b></p>`).join('')+`<p class="muted">${L('ঐ Shift খুলে Opening ঠিক করুন।','Open that shift and correct the opening.')}</p>`})
+}
+
+/* ---------- Deno: count the notes, the total goes to Cash ---------- */
+const NOTES=[1000,500,200,100,50,20,10,1];
+const denoTotal=d=>NOTES.reduce((a,n)=>a+n*(Number(d?.[n])||0),0);
+const denoTable=d=>table(['Note','Count',L('টাকা','Taka')],NOTES.filter(n=>d[n]).map(n=>[money(n),d[n],money(n*d[n])]),['Total',NOTES.reduce((a,n)=>a+(d[n]||0),0),money(denoTotal(d))]);
+actions.deno=()=>{
+  const o=document.createElement('div');o.className='overlay deno';
+  o.innerHTML=`<form class="dsheet" role="dialog" aria-modal="true" aria-label="Denomination breakdown"><h3>Denomination breakdown</h3>${NOTES.map(n=>`<div class="drow"><div class="dn"><b>${money(n)}</b><small>NOTE</small></div><span>×</span><input data-note="${n}" inputmode="numeric" autocomplete="off" placeholder="0" value="${esc(reg.deno?.[n]||'')}" aria-label="${n} note count"><span>=</span><output data-amt="${n}">0</output></div>`).join('')}<p class="dby">Created by <b>Risat</b></p>
+  <div class="dfoot"><div>Total <output id="dtotal">৳0</output></div><button type="button" class="btn alt" data-x>${L('বাতিল','Cancel')}</button><button class="btn">OK</button></div></form>`;
+  const boxes=$$('[data-note]',o),read=()=>{const d={};boxes.forEach(i=>{const v=clean(i.value);if(/^\d{1,7}$/.test(v)&&+v)d[i.dataset.note]=+v});return d};
+  const calc_=()=>{const d=read();NOTES.forEach(n=>{$(`[data-amt="${n}"]`,o).textContent=(n*(d[n]||0)).toLocaleString('en-US')});$('#dtotal',o).textContent=money(denoTotal(d))};
+  o.addEventListener('input',e=>{e.target.value=clean(e.target.value).replace(/\D/g,'').slice(0,7);calc_()});
+  o.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('[data-note]'))return;e.preventDefault();(boxes[boxes.indexOf(e.target)+1]||$('.dfoot .btn:last-child',o)).focus()});
+  $('[data-x]',o).onclick=()=>o.remove();
+  o.firstChild.onsubmit=e=>{e.preventDefault();const d=read();o.remove();if(!Object.keys(d).length&&!reg.deno)return;
+    reg.deno=Object.keys(d).length?d:null;reg.cashAmount=Object.keys(d).length?String(denoTotal(d)):'';const c=$('[data-reg=cashAmount]');c.value=reg.cashAmount;c.classList.remove('bad');keepDraft();calc()};
+  document.body.append(o);calc_()
+};
+
+/* ---------- Rough calculation (never saved into reports) ---------- */
+const RKEY='shs_petrol_rough';let rough=null;
+function roughNew(){return{machines:db.machines.filter(m=>m.active).map(m=>({id:m.id,name:m.name,fuel:m.fuel,opening:'',closing:''})),mobil:{opening:'',closing:''},collection:[],expenses:[],cashAmount:'',prices:null}}
+function roughLoad(){
+  let old=null;try{old=JSON.parse(localStorage.getItem(RKEY))}catch(_){}
+  rough=roughNew();if(!isObj(old))return;
+  const pair=(t,o)=>{if(isObj(o)){t.opening=text(o.opening);t.closing=text(o.closing)}};
+  rough.machines.forEach(m=>pair(m,(Array.isArray(old.machines)?old.machines:[]).find(o=>o&&o.id===m.id)));pair(rough.mobil,old.mobil);
+  for(const k of['collection','expenses'])if(Array.isArray(old[k]))rough[k]=old[k].filter(isObj).map(x=>({description:text(x.description),amount:text(x.amount)}));
+  rough.cashAmount=text(old.cashAmount);if(isObj(old.prices))rough.prices={HOBC:toNum(old.prices.HOBC),HSD:toNum(old.prices.HSD),Mobil:toNum(old.prices.Mobil)}
+}
+const roughSave=()=>{try{localStorage.setItem(RKEY,JSON.stringify(rough))}catch(_){}};
+const roughPrices=()=>rough.prices||db.prices;
+views.rough=m=>{
+  if(!rough)roughLoad();
+  const inp=(path,val,extra='')=>`<input data-rf="${path}" value="${esc(val)}" inputmode="decimal" autocomplete="off" ${extra}>`;
+  const row=(x,path,label,cls)=>`<div class="kr ${cls}"><div class="kn">${label}</div><div>${inp(path+'.closing',x.closing,`aria-label="${label} closing"`)}</div><div>${inp(path+'.opening',x.opening,`aria-label="${label} opening"`)}</div><div class="kv" data-rsale="${path}"></div><div class="kv" data-rtaka="${path}"></div></div>`;
+  const list=(type,title,cls)=>`<div class="ks ${cls}"><div class="kh"><b>${title} :=</b><button class="btn sm alt" data-act="rAdd" data-type="${type}">+ Add</button></div>
+    ${rough[type].map((x,i)=>`<div class="kl"><span>${i+1}</span><input data-rf="${type}.${i}.description" value="${esc(x.description)}" placeholder="Description">${inp(`${type}.${i}.amount`,x.amount,'placeholder="৳" class="amt"')}<button class="x" data-act="rDel" data-type="${type}" data-i="${i}" aria-label="Remove row">✕</button></div>`).join('')}
+    <div class="kt"><span>${title} Total</span><b data-rtotal="${type}"></b></div></div>`;
+  m.innerHTML=`<div class="head pad">${head(L('রাফ হিসাব','Rough calculation'))}</div>
+  <div class="khata"><div class="kr khead"><div>Machine</div><div>Closing</div><div>Opening</div><div>Sale</div><button type="button" data-act="rPrice">Taka<small>${L('দাম','Price')} ▾</small></button></div>
+    ${rough.machines.map((x,i)=>row(x,'machines.'+i,esc(x.name),x.fuel)).join('')}<div class="kr gap"></div>${row(rough.mobil,'mobil','Lube','Mobil')}
+    ${list('collection','Collection','')}${list('expenses','Expenses','pink')}
+    <div class="ks"><div class="rcash"><b>CASH :=</b>${inp('cashAmount',rough.cashAmount,'aria-label="Cash amount" placeholder="৳"')}</div><div id="rdiff" role="status"></div></div></div>
+  <div class="row pad"><button class="btn red" data-act="rClear">Clear</button></div>`;
+  document.body.insertAdjacentHTML('beforeend',`<div class="bar"><span>Total</span><output data-rtotal="grand"></output></div>`);
+  roughCalc()
+};
+function roughCalc(){
+  const p=roughPrices(),c=compute({...rough,machines:rough.machines.map(m=>({...m,price:p[m.fuel]})),mobil:{...rough.mobil,price:p.Mobil}},db);
+  const put=(path,v)=>{$(`[data-rsale="${path}"]`).textContent=lit(v.sale);const t=$(`[data-rtaka="${path}"]`);t.textContent=(v.taka<0?'−':'')+Math.abs(v.taka).toLocaleString('en-US');t.classList.toggle('redt',v.sale<0)};
+  rough.machines.forEach((m,i)=>put('machines.'+i,c.machines[m.id]));put('mobil',c.mobil);
+  $('[data-rtotal=collection]').textContent=money(c.ct);$('[data-rtotal=expenses]').textContent=money(c.et);$('[data-rtotal=grand]').textContent=money(c.total);
+  const d=$('#rdiff');d.className='diff'+(c.short?' short':c.excess?' excess':' hide');d.textContent=c.short?'Short '+money(c.short):c.excess?'Excess '+money(c.excess):''
+}
+document.addEventListener('input',e=>{const path=e.target.dataset.rf;if(!path||!rough)return;const k=path.split('.'),last=k.pop();k.reduce((o,x)=>o[x],rough)[last]=e.target.value;roughSave();roughCalc()});
+actions.rAdd=el=>{rough[el.dataset.type].push({description:'',amount:''});roughSave();render()};
+actions.rDel=el=>{rough[el.dataset.type].splice(+el.dataset.i,1);roughSave();render()};
+actions.rClear=async()=>{if(await ask(L('সব মুছবেন?','Clear everything?'),L('রাফ হিসাবের সব লেখা মুছে যাবে।','All rough entries will be removed.'),'Clear',true)){rough=roughNew();roughSave();render()}};
+actions.rPrice=async()=>{
+  const v=await dialog({title:L('দাম (প্রতি লিটার)','Price per litre'),ok:'OK',body:['HOBC','HSD','Mobil'].map(f=>field(`${f} ৳`,`<input name="${f}" inputmode="decimal" value="${roughPrices()[f]}">`)).join('')+`<p class="muted">${L('শুধু রাফ হিসাবে লাগবে।','Used only here.')}</p>`});
+  if(!v)return;const p={};for(const f of['HOBC','HSD','Mobil']){if(!isNum(v[f])||toNum(v[f])<=0)return toast(L('সঠিক দাম লিখুন','Enter a valid price'),1);p[f]=toNum(v[f])}
+  rough.prices=p;roughSave();render()
+};
+
+/* ---------- Dip stock ---------- */
+let dipDate='',dipEdit=false;
+const dipList=date=>{const saved=db.dips[date]||{};const ids=db.machines.filter(m=>m.active).map(m=>m.id);for(const id of Object.keys(saved))if(!ids.includes(id))ids.push(id);return ids};
+const mname=id=>db.machines.find(m=>m.id===id)?.name||id;
+/* C shift ends the morning after its date, so before the next C shift the entry belongs to that C shift's date */
+/* the dip taken when C Shift ends is the opening dip of the new day's A Shift */
+const dipDefault=()=>{const n=now();return n.shift==='C'&&db.nightDate!=='end'?addDays(n.date,1):n.date};
+views.dip=m=>{
+  dipDate=dipDate||dipDefault();const saved=db.dips[dipDate],ro=saved&&!dipEdit?'disabled':'';
+  m.innerHTML=`<div class="card">${head('Daily Dip Stock Register')}${field(L('তারিখ','Date'),`<input type="date" id="dd" value="${dipDate}">`)}<p class="note"><b>${fdate(dipDate)} — A Shift Opening Dip</b><br>${L('আগের রাতের C Shift শেষের dip','Taken when the previous C Shift ends')}</p>
+  ${dipList(dipDate).map(id=>field(esc(mname(id)),`<input data-dip="${esc(id)}" value="${esc(saved?.[id]||'')}" inputmode="none" readonly autocomplete="off" ${ro}>`)).join('')}
+  <div class="row">${ro?`<button class="btn" data-act="editDip">Edit</button>`:`<button class="btn" data-act="saveDip">Save Dip Register</button>`}${saved?`<button class="btn alt" data-act="printDip" data-d="${dipDate}">Print / PDF</button><button class="btn red" data-act="delDip" data-d="${dipDate}">Delete (PIN)</button>`:''}</div></div>
+  <div class="card"><h3>${L('Save করা Dip','Saved dip records')}</h3>${Object.keys(db.dips).length?table(['Date',...db.machines.filter(x=>x.active).map(x=>esc(x.name))],Object.keys(db.dips).sort().reverse().slice(0,7).map(d=>[fdate(d),...db.machines.filter(x=>x.active).map(x=>esc(db.dips[d][x.id]||'—'))])):`<p class="muted">—</p>`}</div>`;
+  onDate($('#dd'),async e=>{const v=e.target.value;if(v===dipDate)return;if(dirty&&!await ask(L('Save না করা তথ্য আছে','Unsaved changes'),L('ফেলে দিয়ে তারিখ বদলাবেন?','Discard and change date?'))){e.target.value=dipDate;return}dipDate=v;dipEdit=false;dirty=false;render()});
+  $$('[data-dip]:not([disabled])').forEach(i=>{i.onfocus=()=>keypad(i);i.onkeydown=e=>{if(/^[0-9.=]$/.test(e.key)){e.preventDefault();press(i,e.key)}else if(e.key==='Backspace'){e.preventDefault();press(i,'⌫')}}})
+};
+function press(input,k){input.value=k==='⌫'?input.value.slice(0,-1):input.value+k;dirty=true;input.classList.remove('bad')}
+function keypad(input){
+  $$('.keypad').forEach(e=>e.remove());
+  const pad_=document.createElement('div');pad_.className='keypad';
+  pad_.innerHTML=['7','8','9','⌫','4','5','6','=','1','2','3','.','0','Next','OK'].map(k=>`<button type="button">${k}</button>`).join('');
+  /* act the moment the finger lands, so fast typing loses nothing */
+  pad_.onpointerdown=e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;const k=b.textContent;
+    if(k==='OK'){setTimeout(()=>{pad_.remove();input.blur()})}
+    else if(k==='Next'){const all=$$('[data-dip]:not([disabled])'),n=all[all.indexOf(input)+1];if(n){n.focus();n.scrollIntoView({block:'center'})}else{pad_.remove();input.blur()}}
+    else press(input,k)};
+  document.body.append(pad_);input.scrollIntoView({block:'center'})
+}
+actions.editDip=async()=>{if(await verifyPin()){dipEdit=true;render()}};
+const DIP_RE=/^[0-9০-৯]+(\.[0-9০-৯]+)?\s*=\s*[0-9০-৯]+(\.[0-9০-৯]+)?$/;
+actions.saveDip=()=>{
+  const o={};let bad=0,filled=0;
+  $$('[data-dip]').forEach(i=>{const v=i.value;if(!v.trim())return;filled++;if(!DIP_RE.test(v.trim())){i.classList.add('bad');bad++}o[i.dataset.dip]=v});$$('.keypad').forEach(e=>e.remove());
+  if(bad)return toast(L('লাল ঘরে সংখ্যা = সংখ্যা লিখুন','Red boxes need number = number'),1);
+  if(!filled)return toast(L('অন্তত একটি reading লিখুন','Enter at least one reading'),1);
+  db.dips[dipDate]=o;if(persist()){dirty=false;dipEdit=false;render();toast(L('Dip Stock save হয়েছে','Dip stock saved'))}
+};
+actions.delDip=async el=>{const d=el.dataset.d;if(await protectedDelete(`Dip Stock — ${fdate(d)}`)){delete db.dips[d];if(persist()){dirty=false;render();toast(L('মোছা হয়েছে','Deleted'))}}};
+actions.printDip=el=>{const d=el.dataset.d;if(dirty)return toast(L('আগে Save করুন','Save first'),1);printDoc('Daily Dip Stock',fdate(d)+' — A Shift Opening Dip',table(['Machine','Dip Reading = Stock Value'],Object.entries(db.dips[d]||{}).map(([id,v])=>[esc(mname(id)),esc(v)])))};
+
+/* ---------- Attendance ---------- */
+let attDate='',attTab='A';
+const STATUS=['Present','Absent'];
+const empName=id=>db.employees.find(e=>e.id===id)?.name||id;
+const count=a=>STATUS.map(s=>Object.values(a||{}).filter(x=>x===s).length);
+function attSummary(date){
+  const rows=SHIFTS.map(s=>[s+' Shift',...count(db.attendance[rkey(date,s)])]);
+  return table(['Shift',...STATUS],rows,[L('মোট','Combined'),...STATUS.map((_,i)=>rows.reduce((a,r)=>a+r[i+1],0))])
+}
+function attDetail(date){
+  return SHIFTS.map(s=>{const a=db.attendance[rkey(date,s)]||{};const r=Object.entries(a).map(([id,v],i)=>[`${i+1}. ${esc(empName(id))}`,v]);return`<h3>${s} Shift</h3>${r.length?table(['Employee Name','Status'],r):`<p class="muted">${L('হাজিরা নেই','No attendance')}</p>`}`}).join('')
+}
+function monthData(ym){
+  const days=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),keys=Object.keys(db.attendance).filter(k=>k.startsWith(ym));
+  const ids=new Set(db.employees.filter(e=>e.active!==false).map(e=>e.id));keys.forEach(k=>Object.keys(db.attendance[k]).forEach(i=>ids.add(i)));
+  const litres=db.monthSale[ym]||0,base=salaryBase(litres),reports=reportsWhere(r=>r.date.startsWith(ym)),used=new Set();
+  const k=v=>String(v).trim().toLowerCase(),pick=l=>l.find(e=>keys.some(a=>db.attendance[a][e.id]==='Present'))||l.find(e=>e.active!==false)||l[0],owner=n=>{if(!n)return;const l=db.employees.filter(e=>k(e.name)===k(n));return pick(l.length?l:db.employees.filter(e=>(e.aliases||[]).some(a=>k(a)===k(n))))?.id};
+  const rows=[...ids].map(id=>{
+    const e=db.employees.find(x=>x.id===id)||{name:id,role:''};const cells=[];let present=0,units=0,leave=0;
+    for(let d=1;d<=31;d++){const s=SHIFTS.map(x=>db.attendance[rkey(`${ym}-${pad(d)}`,x)]?.[id]),n=s.filter(v=>v==='Present').length;
+      if(n){present++;units+=n;cells.push(n===1?'P':n===2?'D':'T')}else if(s.includes('Leave')){leave++;cells.push('L')}else cells.push(s.includes('Absent')?'A':'')}
+    let short=0,excess=0;for(const r of reports){if(r.short&&owner(r.shortName)===id){short+=signedPaisa(r.short);used.add(rkey(r.date,r.shift)+'s')}if(r.excess&&owner(r.cashier)===id){excess+=signedPaisa(r.excess);used.add(rkey(r.date,r.shift)+'e')}}
+    short/=100;excess/=100;return{id,name:e.name,role:e.role,cells,present,extra:units-present,leave,units,short,excess,pay:base?netPay(base,units,short,excess):null}});
+  const unmatched=reports.flatMap(r=>[r.short&&!used.has(rkey(r.date,r.shift)+'s')?`${fdate(r.date)} ${r.shift}: <b class="redt">Short ${money(r.short)}</b> (${esc(r.shortName)||'—'})`:'',r.excess&&!used.has(rkey(r.date,r.shift)+'e')?`${fdate(r.date)} ${r.shift}: <b class="greent">Excess ${money(r.excess)}</b> (${esc(r.cashier)||'—'})`:'']).filter(Boolean);
+  return{ym,days,litres,base,rows,unmatched}
+}
+const MNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let extraRows=0;
+function khataTable(x,edit){
+  const day=Array.from({length:31},(_,i)=>i+1),bn=d=>String(d).replace(/\d/g,c=>BN[c]);
+  const taka=v=>v===null?['—','']:[(v<0?'−':'')+Math.floor(Math.abs(v)).toLocaleString('en-US'),pad(Math.round(Math.abs(v)*100)%100)];
+  const blanks=Math.max(20-x.rows.length,3)+(edit?extraRows:0);
+  const box=(cls,id,val,label)=>edit?`<input class="${cls}" data-id="${esc(id)}" value="${esc(val)}" aria-label="${label}" autocomplete="off">`:esc(val);
+  const row=(i,r)=>{const[t,p]=r?taka(r.pay):['',''];return`<tr><td>${i+1}</td><td class="nm">${box('ename',r?.id||'',r?.name||'','নাম '+(i+1))}</td><td class="rl">${box('erole',r?.id||'',r?.role||'','পদবী '+(i+1))}</td><td>${r?(x.base?x.base.toLocaleString('en-US'):'—'):''}</td>${day.map(d=>{const c=r?.cells[d-1]||'';return`<td class="${c==='A'?'a':c==='D'||c==='T'?'d':''}${d>x.days?' off':''}">${c}</td>`}).join('')}<td>${r?r.present:''}</td><td>${r?.extra||''}</td><td>${r?.leave||''}</td><td><b>${r?r.units:''}</b></td><td class="a">${r?.short?money(r.short):''}</td><td>${r?.excess?money(r.excess):''}</td><td><b>${t}</b></td><td>${p}</td><td></td></tr>`};
+  return`<div class="htitle"><b>নিয়োজিত ব্যক্তির হাজিরা বহি</b><span>প্রতিষ্ঠানের নাম: ${esc(db.company)}</span><span>ঠিকানা: ${esc(db.address)}</span><span>মাস: ${MNAMES[+x.ym.slice(5)-1]} ${x.ym.slice(0,4)}</span></div>
+  <div class="hwrap"><table class="hazira"><thead><tr><th>নং</th><th class="nm">কর্মচারীর নাম</th><th>পদবী</th><th>মাসিক বেতন</th>${day.map(d=>`<th>${bn(d)}</th>`).join('')}<th>কতদিন হাজির</th><th>অতিরিক্ত কাজ</th><th>ছুটি</th><th>মোট কাজের দিন</th><th>কর্তন (Short)</th><th>Excess (+)</th><th>টাকা</th><th>পয়সা</th><th>দস্তখত</th></tr></thead><tbody>
+  ${x.rows.map((r,i)=>row(i,r)).join('')}${Array.from({length:blanks},(_,i)=>row(x.rows.length+i,null)).join('')}</tbody></table></div>`
+}
+/* typing a name or post in the sheet saves it */
+document.addEventListener('change',ev=>{
+  const el=ev.target;if(!el.matches('.hazira .ename,.hazira .erole'))return;
+  const tr=el.closest('tr'),name=$('.ename',tr).value.trim(),role=$('.erole',tr).value.trim(),e=db.employees.find(x=>x.id===el.dataset.id);
+  if(!e&&!name)return;
+  const clash=db.employees.find(x=>x!==e&&x.name.toLowerCase()===name.toLowerCase());
+  if(e&&(!name||clash)){$('.ename',tr).value=e.name;if(!name)return toast(L('নাম মুছতে Settings → Employees-এ যান','Remove people in Settings → Employees'),1)}
+  if(clash){if(!e)$('.ename',tr).value='';return toast(clash.active===false?L('এই নাম বাদ দেওয়া তালিকায় আছে (Settings → Employees)','This name is in the removed list'):L('এই নাম আগে থেকেই আছে','This name already exists'),1)}
+  if(e){if(e.name!==name)e.aliases=[...(e.aliases||[]),e.name];e.name=name;e.role=role}
+  else{const id='EMP'+Date.now().toString().slice(-7)+Math.floor(Math.random()*90+10);db.employees.push({id,name,role,active:true,aliases:[]});$$('input',tr).forEach(i=>i.dataset.id=id)}
+  if(persist())toast(L('নাম save হয়েছে','Saved'))
+});
+actions.moreRows=()=>{extraRows+=5;render()};
+/* month sale from meter readings: closing − opening, every machine */
+actions.calcSale=async()=>{
+  const ym=attDate.slice(0,7),span=meterSpan(reportsWhere(r=>r.date.startsWith(ym)),db.nightDate),saved=db.monthReadings[ym]||{};
+  const list=db.machines.filter(m=>m.active);
+  const p=dialog({title:`Calculate Sale — ${MNAMES[+ym.slice(5)-1]}`,ok:'Save',body:`<div class="cr"><b></b><b>Closing<br><small>${L('মাস শেষ','month end')}</small></b><b>Opening<br><small>${L('১ তারিখ','1st')}</small></b><b>Sale</b></div>`+
+    list.map((m,i)=>{const v=saved[m.id]||[span[m.id]?.closing??'',span[m.id]?.opening??''];return`<div class="cr"><b>${esc(m.name)}</b><input name="c${i}" inputmode="decimal" aria-label="${esc(m.name)} closing" value="${esc(v[0])}"><input name="o${i}" inputmode="decimal" aria-label="${esc(m.name)} opening" value="${esc(v[1])}"><output data-i="${i}"></output></div>`}).join('')+`<p class="sumline" id="ctot"></p>`});
+  const o=$('.overlay'),calc_=()=>{let t=0;list.forEach((m,i)=>{const c=$(`[name=c${i}]`,o).value,b=$(`[name=o${i}]`,o).value,ok=isNum(c)&&isNum(b),d=ok?milli(c)-milli(b):0;$(`[data-i="${i}"]`,o).textContent=ok?lit(d/1000):'—';t+=d});$('#ctot',o).textContent=`Total Sale: ${lit(t/1000)} L`};
+  o.addEventListener('input',calc_);calc_();
+  const v=await p;if(!v)return;
+  let total=0,n=0;const keep={},errs=[];
+  list.forEach((m,i)=>{const c=v['c'+i].trim(),b=v['o'+i].trim();if(c===''&&b==='')return;
+    if(!isNum(c)||!isNum(b)||milli(c)<milli(b))return errs.push(m.name);keep[m.id]=[c,b];total+=milli(c)-milli(b);n++});
+  if(errs.length||!n)return toast(errs.length?L(`${errs.join(', ')}: reading ঠিক নেই`,`${errs.join(', ')}: check readings`):L('Reading লিখুন','Enter readings'),1);
+  db.monthReadings[ym]=keep;db.monthSale[ym]=total/1000;if(persist()){render();toast(L('Save হয়েছে','Saved'))}
+};
+function salaryNote(x){
+  return!x.litres?`<p class="note">${L('উপরে এই মাসের Sale (লিটার) লিখে Save করুন, তাহলে বেতন হিসাব হবে।','Enter this month’s sale to calculate salary.')}</p>`
+    :!x.base?`<p class="warn">${L('৫ লাখ লিটারের কম sale-এর বেতনের rate দেওয়া নেই।','No salary rate is set below 500,000 litres.')}</p>`
+    :`<p class="note">${L('মাসিক বেতন','Monthly pay')} <b>${money(x.base)}</b> · ${L('একদিন','per day')} <b>${money(Math.round(x.base/30*100)/100)}</b></p>`
+}
+function markRow(e,i,v){
+  const other=SHIFTS.filter(s=>s!==attTab&&db.attendance[rkey(attDate,s)]?.[e.id]==='Present');
+  const note=[e.shift&&e.shift!==attTab?`${e.shift} Shift-এর staff`:'',other.length?`${other.join(', ')} Shift ${L('-এ আছে, P দিলে D হবে','already, P makes D')}`:''].filter(Boolean).join(' · ');
+  return`<div class="mark"><span>${i+1}. ${esc(e.name)}${note?`<small>${note}</small>`:''}</span><div data-emp="${esc(e.id)}" data-v="${v}">${[['Present','P'],['Absent','A']].map(([s,t])=>`<button type="button" data-act="mark" data-v="${s}" class="${v===s?'on':''}" aria-pressed="${v===s}">${t}</button>`).join('')}</div></div>`
+}
+/* someone from another shift doing duty now */
+actions.otherStaff=async()=>{
+  const shown=new Set($$('[data-emp]').map(x=>x.dataset.emp)),rest=db.employees.filter(e=>e.active!==false&&!shown.has(e.id));
+  if(!rest.length)return toast(L('সব staff তালিকায় আছে','Everyone is listed'));
+  const v=await dialog({title:L('অন্য Shift-এর staff','Staff from another shift'),ok:'Add',body:field(L('নাম','Name'),`<select name="id">${options(rest.map(e=>[e.id,`${e.name} (${e.shift} Shift)`]),rest[0].id)}</select>`)});
+  if(!v)return;const e=db.employees.find(x=>x.id===v.id);$('#marks').insertAdjacentHTML('beforeend',markRow(e,$$('[data-emp]').length,''))
+};
+views.att=m=>{
+  attDate=attDate||now().date;const ym=attDate.slice(0,7),isShift=SHIFTS.includes(attTab);
+  const tabs=`<div class="tabs">${[...SHIFTS.map(s=>[s,s+' Shift']),['ALL','All Staff'],['BOOK',L('মাসের খাতা','Month book')]].map(([k,n])=>`<button class="${k===attTab?'on':''}" data-act="attTab" data-s="${k}">${n}</button>`).join('')}</div>`;
+  let body='';
+  if(isShift){
+    const a=db.attendance[rkey(attDate,attTab)]||{},emps=db.employees.filter(e=>e.active!==false||a[e.id]);
+    const mine=emps.filter(e=>!e.shift||e.shift===attTab||a[e.id]);
+    body=`<div id="marks">${mine.map((e,i)=>markRow(e,i,a[e.id]||'')).join('')}</div>`
+      +(!emps.length?`<p class="note">${L('Settings → Employees থেকে আগে কর্মী যোগ করুন।','Add employees in Settings → Employees first.')}</p>`:!mine.length?`<p class="note">${L('এই Shift-এ কোনো staff দেওয়া নেই।','No staff set for this shift.')}</p>`:'')
+      +(emps.length>mine.length?`<button class="btn alt sm" data-act="otherStaff">+ ${L('অন্য Shift-এর staff','Staff from another shift')}</button><br>`:'');
+    body+=`<b id="attCount"></b><div class="row"><button class="btn" data-act="saveAtt">Save Attendance</button><button class="btn alt" data-act="allPresent">${L('সবাই Present','Mark all present')}</button><button class="btn red" data-act="clearAtt">Clear</button></div>`
+  }else if(attTab==='ALL'){const list=allStaff(attDate);
+    body=`<div id="marks">${list.map(([e,v],i)=>{const on=SHIFTS.filter(x=>db.attendance[rkey(attDate,x)]?.[e.id]==='Present');
+      return`<div class="mark"><span>${i+1}. ${esc(e.name)}<small>${on.length?on.join(', ')+' Shift':(e.shift||'A')+' Shift'}</small></span><div data-emp="${esc(e.id)}" data-v="${v}">${[['Present','P'],['Absent','A']].map(([k,t])=>`<button type="button" data-act="mark" data-v="${k}" class="${v===k?'on':''}" aria-pressed="${v===k}">${t}</button>`).join('')}</div></div>`}).join('')}</div>`
+      +(list.length?`<b id="attCount"></b><div class="row"><button class="btn" data-act="saveAll">Save Attendance</button><button class="btn alt" data-act="allPresent">${L('সবাই Present','Mark all present')}</button><button class="btn alt" data-act="printAll">Print / PDF</button></div>`:`<p class="note">${L('Settings → Employees থেকে আগে কর্মী যোগ করুন।','Add employees in Settings → Employees first.')}</p>`)}
+  else{const x=monthData(ym);
+    body=`<div class="salebtns">${field('This month sale (liter)',`<input id="msale" inputmode="decimal" value="${x.litres||''}">`)}<button class="btn" data-act="saveSale">Save</button><button class="btn alt" data-act="calcSale">Calculate Sale</button></div>
+    <p class="muted">${L('Register থেকে এই মাসের মোট বিক্রি','Total sale in registers')}: ${lit(aggregate(reportsWhere(r=>r.date.startsWith(ym))).litHOBC+aggregate(reportsWhere(r=>r.date.startsWith(ym))).litHSD)} L</p>${salaryNote(x)}${khataTable(x,true)}<button class="btn alt sm" data-act="moreRows">+ Row</button>
+    ${x.unmatched.length?`<div class="note">${L('এই Short/Excess কোনো কর্মীর নামের সাথে মেলেনি, বেতনে ধরা হয়নি:','Not matched to any employee, not counted:')}<br>${x.unmatched.join('<br>')}</div>`:''}<button class="btn alt" data-act="printBook">Print / PDF</button>`}
+  const dateBox=attTab==='BOOK'?field(L('মাস','Month'),`<input type="month" id="am" value="${ym}">`):field(L('তারিখ','Date'),`<input type="date" id="ad" value="${attDate}">`);
+  m.innerHTML=`<div class="card">${head('Attendance Register')}${tabs}${dateBox}${body}</div>`;
+  if($('#ad'))onDate($('#ad'),async e=>{const v=e.target.value;if(v===attDate)return;if(!await leaveAtt()){e.target.value=attDate;return}attDate=v;render()});
+  if($('#am'))onDate($('#am'),e=>{if(e.target.value===ym)return;attDate=e.target.value+'-01';render()});
+  attCount()
+};
+/* one line per person for the whole day */
+function dayStatus(date,id){const v=SHIFTS.map(x=>db.attendance[rkey(date,x)]?.[id]);return v.includes('Present')?'Present':v.includes('Absent')?'Absent':''}
+function allStaff(date){return db.employees.map(e=>[e,dayStatus(date,e.id)]).filter(([e,v])=>e.active!==false||v)}
+actions.saveAll=()=>{
+  let changed=0;
+  for(const box of $$('[data-emp]')){const id=box.dataset.emp,v=box.dataset.v;if(v===dayStatus(attDate,id))continue;
+    for(const x of SHIFTS){const a=db.attendance[rkey(attDate,x)];if(a){delete a[id];if(!Object.keys(a).length)delete db.attendance[rkey(attDate,x)]}}
+    if(v){const k=rkey(attDate,db.employees.find(e=>e.id===id)?.shift||'A');(db.attendance[k]=db.attendance[k]||{})[id]=v}changed++}
+  if(!changed&&!allStaff(attDate).some(x=>x[1]))return toast(L('অন্তত একজনের Status দিন','Choose a status for at least one person'),1);
+  if(persist()){dirty=false;render();toast(L('হাজিরা save হয়েছে','Attendance saved'))}
+};
+actions.printAll=()=>{if(dirty)return toast(L('আগে Save করুন','Save first'),1);printDoc('Daily Attendance',fdate(attDate),table(['Employee Name','Status'],allStaff(attDate).map(([e,v],i)=>[`${i+1}. ${esc(e.name)}`,v==='Present'?'P':v==='Absent'?'A':'—'])))};
+actions.mark=el=>{const box=el.parentElement,v=box.dataset.v===el.dataset.v?'':el.dataset.v;box.dataset.v=v;$$('button',box).forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)});dirty=true;attCount()};
+actions.saveSale=()=>{const v=$('#msale').value,ym=attDate.slice(0,7);if(v===''){delete db.monthSale[ym]}else{if(!isNum(v))return toast(L('সঠিক সংখ্যা লিখুন','Enter a valid number'),1);db.monthSale[ym]=toNum(v)}if(persist()){render();toast(L('Save হয়েছে','Saved'))}};
+actions.printBook=()=>{const x=monthData(attDate.slice(0,7));printDoc('Attendance & Salary',`${MNAMES[+x.ym.slice(5)-1]} ${x.ym.slice(0,4)}`,salaryNote(x)+khataTable(x),'landscape')};
+const attValues=()=>Object.fromEntries($$('[data-emp]').filter(s=>s.dataset.v).map(s=>[s.dataset.emp,s.dataset.v]));
+function attCount(){const e=$('#attCount');if(e){const c=count(attValues());e.textContent=STATUS.map((s,i)=>`${s}: ${c[i]}`).join('  |  ')}}
+async function leaveAtt(){if(dirty&&!await ask(L('Save না করা হাজিরা আছে','Unsaved attendance'),L('ফেলে দেবেন?','Discard it?')))return false;dirty=false;return true}
+actions.attTab=async el=>{if(await leaveAtt()){attTab=el.dataset.s;render()}};
+actions.allPresent=()=>{$$('[data-emp]').forEach(s=>{if(!s.dataset.v)$('[data-v=Present]',s).click()})};
+actions.saveAtt=()=>{const v=attValues();if(!Object.keys(v).length)return toast(L('অন্তত একজনের Status দিন','Choose a status for at least one person'),1);db.attendance[rkey(attDate,attTab)]=v;if(persist()){dirty=false;render();toast(L('হাজিরা save হয়েছে','Attendance saved'))}};
+actions.clearAtt=async()=>{if(!await ask(L('হাজিরা মুছবেন?','Clear attendance?'),`${fdate(attDate)} — ${attTab} Shift`,'Clear',true))return;delete db.attendance[rkey(attDate,attTab)];if(persist()){dirty=false;render()}};
+actions.printAttDay=el=>printDoc('Daily Attendance',fdate(el.dataset.d),attSummary(el.dataset.d)+attDetail(el.dataset.d));
+
+/* ---------- Reports ---------- */
+const R={total:false,tab:'daily',date:'',shift:'A',month:'',year:'',type:'shortexcess',person:''};
+const reportsWhere=f=>Object.values(db.reports).filter(f).sort((a,b)=>rkey(a.date,a.shift).localeCompare(rkey(b.date,b.shift)));
+const sumRows=z=>[['HOBC Total',`${money(z.HOBC)} <small>(${lit(z.litHOBC)} L)</small>`],['HSD Total',`${money(z.HSD)} <small>(${lit(z.litHSD)} L)</small>`],['Mobil Total',`${money(z.mobil)} <small>(${lit(z.litMobil)} L)</small>`],['Collection Total',money(z.collection)],['Expenses Total',money(z.expenses)],['Total',money(z.total)],['Cash Total',money(z.cash)],['Short Total',`<span class="redt">${money(z.short)}</span>`],['Excess Total',`<span class="greent">${money(z.excess)}</span>`]];
+const summary=z=>table(['Summary','Amount'],sumRows(z));
+const COLS=['HOBC','HSD','Mobil','Collect','Expense','Total','Cash','Short','Excess'];
+const cells=z=>[z.HOBC,z.HSD,z.mobil,z.collection,z.expenses,z.total,z.cash,z.short,z.excess].map(money);
+function reportBody(r,details=true){
+  const mark=(x,v)=>v+(x.openingMode==='manual'&&v!==''?' (M)':'');
+  const lines=(name,x)=>x.price2===undefined?[[name,x.closing,mark(x,x.opening),lit(x.sale),money(x.price),money(x.taka)]]
+    :[[`${name}<br><small>${L('আগের দাম','Old price')}</small>`,x.mid,mark(x,x.opening),lit(x.sale1),money(x.price),money(x.taka1)],[`${name}<br><small>${L('নতুন দাম','New price')}</small>`,x.closing,x.mid,lit(x.sale2),money(x.price2),money(x.taka2)]];
+  const mrows=[...Object.values(r.machines).flatMap(x=>lines(esc(x.name),x)),...lines('Mobil/Lubricant',r.mobil)];
+  const list=(title,rows)=>`<div class="block"><h3>${title}</h3>${details&&rows.length?table(['Description','Amount'],rows.map((x,i)=>[`${i+1}. ${esc(x.description)}`,money(x.amount)]),[title+' Total',money(sumAmounts(rows))]):`<p>${title} Total: <b>${money(sumAmounts(rows))}</b></p>`}</div>`;
+  const diff=r.short?`<span class="redt">Short ${money(r.short)}</span>`:r.excess?`<span class="greent">Excess ${money(r.excess)}</span>`:'—';
+  const who=[['Cashier Name',esc(r.cashier)||'—'],['Total',money(r.total)],['Cash Amount',money(r.cashAmount)],['Short / Excess',diff]];
+  if(r.short)who.push(['যে ব্যক্তির নামে Short',esc(r.shortName)||'—']);
+  return table(['Machine','Closing','Opening','Sale (L)','Price','Taka'],mrows)+`<p class="muted">(M) = Manual Opening</p>`+list('Collection',r.collection)+list('Expenses',r.expenses)+`<div class="block">${table(['Cash','—'],who)}<h3>${L('ডিউটি করা কর্মী','Workers on duty')}: ${r.dutyNames.length||r.dutyCount||0}</h3><p>${r.dutyNames.map((n,i)=>`${i+1}. ${esc(n)}`).join('<br>')}</p></div>`
+}
+function shiftCard(r){
+  return reportBody(r)+(r.history?.length?`<details><summary>${L('আগে বদলানো হয়েছে','Edit history')} (${r.history.length})</summary>${table(['Saved at','Total','Cash','Short','Excess'],r.history.map(h=>[esc(new Date(h.savedAt).toLocaleString()),money(h.total),money(h.cashAmount),money(h.short),money(h.excess)]))}</details>`:'')+
+  `<div class="row"><button class="btn" data-act="printReg" data-d="${r.date}" data-s="${r.shift}">Print / PDF</button><button class="btn alt" data-act="openReg" data-d="${r.date}" data-s="${r.shift}">${L('খুলুন / Edit','Open / Edit')}</button><button class="btn red" data-act="delReport" data-d="${r.date}" data-s="${r.shift}">Delete (PIN)</button></div>`
+}
+/* Daily Total and Monthly: A, B, C side by side, HOBC and HSD apart, then cash and short/excess */
+function periodReport(list,daily){
+  const pz=v=>money(v/100),sum=(a,f)=>a.reduce((n,r)=>n+f(r),0);
+  const by=s=>list.filter(r=>r.shift===s),ids={HOBC:new Map(),HSD:new Map()};
+  for(const r of list)for(const[id,m]of Object.entries(r.machines))ids[m.fuel||(id.startsWith('HOBC')?'HOBC':'HSD')].set(id,m.name);
+  const litres=(rows,f)=>rows.length?lit(sum(rows,r=>milli(f(r)))/1000):'—';
+  const fuel=type=>{
+    const m=[...ids[type]];if(!m.length)return'';
+    const prices=new Map();for(const r of list)for(const[id,x]of Object.entries(r.machines))if(ids[type].has(id))for(const[price,sale,taka]of x.price2===undefined?[[x.price,x.sale,x.taka]]:[[x.price,x.sale1,x.taka1],[x.price2,x.sale2,x.taka2]]){const p=prices.get(price)||{l:0,t:0};p.l+=milli(sale);p.t+=signedPaisa(taka);prices.set(price,p)}
+    const cell=(rows,id)=>litres(rows,r=>r.machines[id]?.sale||0);
+    const title=type==='HSD'?m.map(x=>esc(x[1])).join(' + ')+' Total':type+' Total';
+    return`<div class="block mt"><h3>${type}</h3>${table(['L',...SHIFTS,'Total'],m.map(([id,n])=>[esc(n),...SHIFTS.map(s=>cell(by(s),id)),cell(list,id)]),m.length>1?['Total',...SHIFTS.map(s=>litres(by(s),r=>sum(m,([id])=>Number(r.machines[id]?.sale)||0))),litres(list,r=>sum(m,([id])=>Number(r.machines[id]?.sale)||0))]:null)}${[...prices].map(([price,p])=>`<p class="sumline">${title}: ${lit(p.l/1000)} L × ${money(price)} = ${pz(p.t)}</p>`).join('')}</div>`
+  };
+  const paisaOf=(rows,f)=>sum(rows,r=>signedPaisa(f(r)));
+  const have=SHIFTS.filter(s=>by(s).length),serial=s=>`${SHIFTS.indexOf(s)+1}. ${s} Shift`;
+  const cashier=s=>daily&&by(s)[0]?.cashier?` <small>(${esc(by(s)[0].cashier)})</small>`:'';
+  const who=(s,k)=>{if(!daily)return'';const r=by(s)[0];return r&&r[k]?` <small>(${esc(k==='short'?r.shortName:r.cashier)||'—'})</small>`:''};
+  const other=[['Mobil (L)',r=>r.mobil?.sale,true],['Mobil (৳)',r=>r.mobil?.taka],['Collection',r=>sumAmounts(r.collection)],['Expenses',r=>sumAmounts(r.expenses)],['Total',r=>r.total]];
+  const miss=daily?SHIFTS.filter(s=>!by(s).length):[];
+  return(miss.length?`<p class="note">${miss.join(', ')} Shift ${L('এখনো save হয়নি','not saved yet')}</p>`:'')+fuel('HOBC')+fuel('HSD')+
+    `<div class="block mt"><h3>Mobil, Collection, Expenses</h3>${table(['',...SHIFTS,'Total'],other.map(([n,f,isL])=>{const c=rows=>!rows.length?'—':isL?litres(rows,f):pz(paisaOf(rows,f));return[n,...SHIFTS.map(s=>c(by(s))),c(list)]}))}</div>`+
+    `<div class="block"><h3>Cash</h3>${table(['Shift','Cash'],SHIFTS.map(s=>[serial(s)+cashier(s),have.includes(s)?pz(paisaOf(by(s),r=>r.cashAmount)):'—']),['Total Cash',pz(paisaOf(list,r=>r.cashAmount))])}</div>`+
+    `<div class="block"><h3>Short / Excess</h3>${table(['Shift','Short','Excess'],SHIFTS.map(s=>[serial(s),have.includes(s)?`<span class="redt">${pz(paisaOf(by(s),r=>r.short))}</span>${who(s,'short')}`:'—',have.includes(s)?`<span class="greent">${pz(paisaOf(by(s),r=>r.excess))}</span>${who(s,'excess')}`:'—']),['Total',pz(paisaOf(list,r=>r.short)),pz(paisaOf(list,r=>r.excess))])}</div>`
+}
+/* month: closing − opening per machine, the same way as a shift */
+function meterTable(list){
+  const span=meterSpan(list,db.nightDate),tot={HOBC:0,HSD:0};let gap=false;
+  const rows=Object.values(span).map(m=>{const v=milli(m.closing)-milli(m.opening);tot[m.fuel]+=v;if(v!==m.sold)gap=true;return[esc(m.name),m.closing,m.opening,lit(v/1000)]});
+  return`<div class="block mt"><h3>Closing − Opening</h3>${table(['Machine','Closing','Opening','Sale (L)'],rows)}<p class="sumline">HOBC Total: ${lit(tot.HOBC/1000)} L<br>HSD Total: ${lit(tot.HSD/1000)} L<br>${L('মাসের Total Sale','Total sale of the month')}: ${lit((tot.HOBC+tot.HSD)/1000)} L</p>${gap?`<p class="warn">${L('মিটারের হিসাব আর Shift-গুলোর যোগফল মিলছে না। কোনো Shift save বাদ আছে বা Opening হাতে বদলানো হয়েছে কিনা দেখুন।','Meter difference and the sum of shifts do not match. Check for a missing shift or a hand-typed opening.')}</p>`:''}</div>`
+}
+function monthly(ym){
+  const list=reportsWhere(r=>r.date.startsWith(ym)),dates=[...new Set(list.map(r=>r.date))];
+  const row=z=>[lit(z.litHOBC),lit(z.litHSD),money(z.cash)];
+  const rows=dates.map(d=>[fdate(d),...row(aggregate(list.filter(r=>r.date===d)))]);
+  return{list,dates,html:meterTable(list)+periodReport(list,false)+`<div class="block mt"><h3>${L('দিন অনুযায়ী','Day by day')}</h3>${table(['Date','HOBC (L)','HSD (L)','Cash'],rows,[L('মাস মোট','Month total'),...row(aggregate(list))])}</div>`}
+}
+/* HOBC and HSD only, for whatever has been entered in the month */
+function fuelTotalTable(list){
+  const z=aggregate(list);
+  return table(['','Liter',L('টাকা','Taka')],[['HOBC',lit(z.litHOBC),money(z.HOBC)],['HSD',lit(z.litHSD),money(z.HSD)]],['Total',lit((milli(z.litHOBC)+milli(z.litHSD))/1000),money((signedPaisa(z.HOBC)+signedPaisa(z.HSD))/100)])
+}
+function calendar(ym,list){
+  const days=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),has=new Set(list.map(r=>r.date));
+  return`<div class="cal">${Array.from({length:days},(_,i)=>{const d=`${ym}-${pad(i+1)}`;return has.has(d)?`<button class="has" data-act="viewShift" data-d="${d}" data-s="DAY" aria-label="${fdate(d)} entry">${i+1}</button>`:`<span>${i+1}</span>`}).join('')}<button class="tot" data-act="monthTotal" aria-expanded="${R.total}">TOTAL</button></div>
+  <p class="muted">${L('সবুজ তারিখে entry আছে। চাপ দিলে ওই দিনের রিপোর্ট খুলবে।','Green dates have entries. Tap one to open it.')}</p>`
+}
+function yearly(y){
+  const list=reportsWhere(r=>r.date.startsWith(y+'-'));
+  return{list,html:summary(aggregate(list))+`<h3>Monthly Breakdown</h3>`+table(['Month',...COLS],MONTHS.map((n,i)=>[n,...cells(aggregate(list.filter(r=>r.date.startsWith(`${y}-${pad(i+1)}`))))]),['Year',...cells(aggregate(list))])}
+}
+function shortExcess(ym,person){
+  const list=reportsWhere(r=>r.date.startsWith(ym)&&(r.short||r.excess));
+  const rows=list.map(r=>({date:r.date,shift:r.shift,who:(r.short?r.shortName:r.cashier)||'—',short:r.short,excess:r.excess})).filter(x=>!person||x.who.toLowerCase().includes(person.toLowerCase()));
+  const by={};for(const x of rows){const k=x.who.trim().toLowerCase();by[k]=by[k]||{who:x.who,s:0,e:0};by[k].s+=signedPaisa(x.short);by[k].e+=signedPaisa(x.excess)}
+  return`<h3>${L('ব্যক্তি অনুযায়ী (বেতন হিসাবের জন্য)','By person (for salary)')}</h3>`+table(['Name','Short','Excess'],Object.values(by).map(x=>[esc(x.who),money(x.s/100),money(x.e/100)]),['Total',money(rows.reduce((a,x)=>a+signedPaisa(x.short),0)/100),money(rows.reduce((a,x)=>a+signedPaisa(x.excess),0)/100)])+
+    `<h3>${L('বিস্তারিত','Details')}</h3>`+table(['Date / Shift','Name','Short','Excess'],rows.map(x=>[`${fdate(x.date)} ${x.shift}`,esc(x.who),money(x.short),money(x.excess)]))
+}
+function attMonthly(ym,person){
+  const ids=new Set(db.employees.filter(e=>e.active!==false).map(e=>e.id)),keys=Object.keys(db.attendance).filter(k=>k.startsWith(ym)).sort();
+  keys.forEach(k=>Object.keys(db.attendance[k]).forEach(i=>ids.add(i)));
+  const rows=[...ids].filter(i=>!person||empName(i).toLowerCase().includes(person.toLowerCase())).map(i=>[esc(empName(i)),...STATUS.map(s=>keys.filter(k=>db.attendance[k][i]===s).length)]);
+  let html=table(['Employee',...STATUS],rows,['Total',...STATUS.map((_,i)=>rows.reduce((a,r)=>a+r[i+1],0))])+`<h3>Shift-wise</h3>`+table(['Shift',...STATUS],SHIFTS.map(s=>[s+' Shift',...STATUS.map(st=>keys.filter(k=>k.endsWith(s)).reduce((a,k)=>a+Object.values(db.attendance[k]).filter(v=>v===st).length,0))]));
+  if(person&&ids.size){const days=keys.flatMap(k=>Object.entries(db.attendance[k]).filter(([i])=>empName(i).toLowerCase().includes(person.toLowerCase())).map(([i,v])=>[`${fdate(k.slice(0,10))} ${k.slice(-1)}`,esc(empName(i)),v]));html+=`<h3>${L('দিন অনুযায়ী','Day by day')}</h3>`+table(['Date / Shift','Name','Status'],days)}
+  return html
+}
+views.reports=m=>{
+  const t=now();R.date=R.date||t.date;R.month=R.month||t.date.slice(0,7);R.year=R.year||t.date.slice(0,4);
+  const f=(key,label,type)=>field(label,`<input data-r="${key}" type="${type}" value="${esc(R[key])}">`);
+  const none=`<p class="muted">${L('এই সময়ের কোনো save করা রিপোর্ট নেই','No saved reports for this period')}</p>`;
+  const printBtn=`<div class="row"><button class="btn" data-act="printReport">Print / PDF</button></div>`;
+  let filters='',body='';
+  if(R.tab==='daily'){
+    filters=f('date','Date','date')+field('Shift',`<select data-r="shift">${options([...SHIFTS.map(s=>[s,s+' Shift']),['DAY','Daily Total']],R.shift)}</select>`);
+    const list=reportsWhere(r=>r.date===R.date);
+    if(R.shift==='DAY')body=list.length?periodReport(list,true)+printBtn:none;
+    else{const r=db.reports[rkey(R.date,R.shift)];body=r?shiftCard(r):none}
+    body+=`<details><summary>Attendance — ${fdate(R.date)}</summary>${attSummary(R.date)}${attDetail(R.date)}<button class="btn alt sm" data-act="printAttDay" data-d="${R.date}">Print / PDF</button></details>`
+  }else if(R.tab==='monthly'){
+    filters=f('month','Month','month');const x=monthly(R.month);
+    body=calendar(R.month,x.list)+(R.total?`<div class="block" id="monthTotal">${x.list.length?fuelTotalTable(x.list):none}</div>`:'')+(x.list.length?`<details><summary>${L('বিস্তারিত','Details')}</summary>${x.html}</details>`+printBtn:'')
+  }else if(R.tab==='dip'){
+    filters=f('month','Month','month');body=dipList_(R.month,true)||nothing();
+    if(Object.keys(db.dips).some(d=>d.startsWith(R.month)))body+=printBtn
+  }else if(R.tab==='deno'){
+    filters=f('month','Month','month');body=denoList(R.month,true)||nothing();
+    if(reportsWhere(r=>r.date.startsWith(R.month)&&r.deno).length)body+=printBtn
+  }else if(R.tab==='yearly'){
+    filters=f('year','Year','number');const x=yearly(R.year);body=x.list.length?x.html+printBtn:none
+  }else{
+    filters=field('Report Type',`<select data-r="type">${options([['shortexcess','Short / Excess'],['attendance','Attendance (Monthly)'],['shifts',L('Shift report খোঁজা','Find shift reports')]],R.type)}</select>`)+f('month','Month','month')+(R.type==='shifts'?field('Shift',`<select data-r="shift">${options([['ALL','All'],...SHIFTS.map(s=>[s,s])],R.shift)}</select>`):'')+f('person',R.type==='shifts'?'Cashier / Worker':L('নাম','Name'),'search');
+    if(R.type==='shortexcess')body=shortExcess(R.month,R.person)+printBtn;
+    else if(R.type==='attendance')body=attMonthly(R.month,R.person)+printBtn;
+        else{const q=R.person.toLowerCase(),list=reportsWhere(r=>r.date.startsWith(R.month)&&(['ALL','DAY'].includes(R.shift)||r.shift===R.shift)&&(!q||[r.cashier,r.shortName,...r.dutyNames].join(' ').toLowerCase().includes(q)));
+      body=list.length?list.map(r=>`<button class="btn alt" style="display:block;width:100%;text-align:left" data-act="viewShift" data-d="${r.date}" data-s="${r.shift}">${fdate(r.date)} — ${r.shift} Shift — ${money(r.total)}</button>`).join(''):none}
+  }
+  m.innerHTML=`<div class="card"><h2>${L('রিপোর্ট','Reports')}</h2><div class="rboxes">${[['daily','Daily Report'],['monthly','Monthly Report'],['yearly','Yearly Report'],['dip','Dip Report'],['deno','Deno Report'],['more',L('অন্যান্য ও খোঁজ','Other & search')]].map(([k,n])=>`<button class="${R.tab===k?'on':''}" data-act="rtab" data-t="${k}">${n}</button>`).join('')}</div><button class="btn alt dlall" data-act="downloadAll">⬇ ${L('সব Report Download','Download all reports')}</button><div class="fields">${filters}</div>${body}</div>`;
+  $$('[data-r]').forEach(i=>{const set=()=>{if((!i.value&&i.dataset.r!=='person')||R[i.dataset.r]===i.value)return;R[i.dataset.r]=i.value;if(i.dataset.r==='month')R.total=false;if(i.dataset.r==='type'&&R.shift==='DAY')R.shift='ALL';render()};i.type==='date'||i.type==='month'?onDate(i,set):i.onchange=set})
+};
+actions.monthTotal=()=>{R.total=!R.total;render();$('#monthTotal')?.scrollIntoView({block:'center'})};
+actions.rtab=el=>{R.tab=el.dataset.t;if(R.type==='dip')R.type='shortexcess';if(R.tab==='daily'&&R.shift==='ALL')R.shift='A';render()};
+actions.viewShift=el=>{R.tab='daily';R.date=el.dataset.d;R.shift=el.dataset.s;render();window.scrollTo(0,0)};
+actions.openReg=el=>{loadReg(el.dataset.d,el.dataset.s);go('register')};
+actions.printReg=el=>{const k=rkey(el.dataset.d,el.dataset.s),r=db.reports[k];
+  if(!r)return toast(L('আগে Register save করুন, তারপর PDF নিন','Save the register first, then make the PDF'),1);
+  if(page==='register'&&drafts[k])return toast(L('বদলগুলো আগে save করুন','Save your changes first'),1);
+  printDoc('Daily Register',`${fdate(r.date)} — ${shiftLabel(r.shift)}`,reportBody(r,db.pdf.details))};
+actions.printReport=()=>{
+  if(R.tab==='dip')return printDoc('Dip Stock Report',R.month,dipList_(R.month,false));
+  if(R.tab==='deno')return printDoc('Deno Report',R.month,denoList(R.month,false));
+  if(R.tab==='daily'){const l=reportsWhere(r=>r.date===R.date);return printDoc('Daily Total',fdate(R.date),periodReport(l,true))}
+  if(R.tab==='monthly'){const x=monthly(R.month);return printDoc('Monthly Report',R.month,fuelTotalTable(x.list)+x.html)}
+  if(R.tab==='yearly')return printDoc('Yearly Report',R.year,yearly(R.year).html);
+  if(R.type==='shortexcess')return printDoc('Short / Excess Report',R.month,shortExcess(R.month,R.person));
+  if(R.type==='attendance')return printDoc('Monthly Attendance',R.month,attMonthly(R.month,R.person));
+};
+actions.delReport=async el=>{const k=rkey(el.dataset.d,el.dataset.s);if(!await protectedDelete(`Daily Register — ${fdate(el.dataset.d)} ${el.dataset.s} Shift`))return;delete db.reports[k];if(persist()){delete drafts[k];saveDrafts();reg=null;render();toast(L('রিপোর্ট মোছা হয়েছে','Report deleted'))}};
+actions.delDipR=actions.delDip;
+
+const nothing=()=>`<p class="muted">${L('এই মাসে কিছু নেই','Nothing this month')}</p>`;
+const dipBlock=(d,btn)=>`<div class="rcard block"><h3>${fdate(d)} — A Shift Opening Dip</h3>${table(['Machine','Reading = Stock'],Object.entries(db.dips[d]).map(([i,v])=>[esc(mname(i)),esc(v)]))}${btn?`<div class="row"><button class="btn alt sm" data-act="printDip" data-d="${d}">Print / PDF</button><button class="btn red sm" data-act="delDipR" data-d="${d}">Delete (PIN)</button></div>`:''}</div>`;
+const dipList_=(ym,btn)=>Object.keys(db.dips).filter(d=>d.startsWith(ym)).sort().reverse().map(d=>dipBlock(d,btn)).join('');
+function denoBlock(r,btn){
+  const t=denoTotal(r.deno);
+  return`<div class="rcard block"><h3>${fdate(r.date)} — ${r.shift} Shift</h3><p>Cashier: <b>${esc(r.cashier)||'—'}</b></p>${denoTable(r.deno)}${signedPaisa(t)!==signedPaisa(r.cashAmount)?`<p class="warn">${L('Register-এর Cash','Cash in register')}: ${money(r.cashAmount)}</p>`:''}${btn?`<div class="row"><button class="btn alt sm" data-act="printDeno" data-d="${r.date}" data-s="${r.shift}">Print / PDF</button></div>`:''}</div>`
+}
+const denoList=(ym,btn)=>reportsWhere(r=>r.date.startsWith(ym)&&r.deno).reverse().map(r=>denoBlock(r,btn)).join('');
+actions.printDeno=el=>{const r=db.reports[rkey(el.dataset.d,el.dataset.s)];printDoc('Deno Report',`${fdate(r.date)} — ${r.shift} Shift`,denoBlock(r,false))};
+/* every report of one month in a single PDF */
+actions.downloadAll=async()=>{
+  const v=await dialog({title:L('সব Report Download','Download all reports'),ok:'Download PDF',body:field(L('মাস','Month'),`<input type="month" name="ym" value="${R.month}">`)});
+  if(!v||!/^\d{4}-\d{2}$/.test(v.ym))return;
+  const ym=v.ym,list=reportsWhere(r=>r.date.startsWith(ym)),sec=(t,h)=>h?`<section class="pb"><h2>${t}</h2>${h}</section>`:'';
+  const has=list.length||Object.keys(db.dips).some(d=>d.startsWith(ym))||Object.keys(db.attendance).some(k=>k.startsWith(ym));
+  if(!has)return toast(L('এই মাসে কোনো data নেই','No data for this month'),1);
+  printDoc('All Reports',ym,
+    (list.length?`<h2>Monthly</h2>${fuelTotalTable(list)}${monthly(ym).html}`:'')+
+    sec('Daily Register',list.map(r=>`<div class="pb"><h3>${fdate(r.date)} — ${shiftLabel(r.shift)}</h3>${reportBody(r,db.pdf.details)}</div>`).join(''))+
+    sec('Dip Stock',dipList_(ym,false))+sec('Deno',denoList(ym,false))+
+    sec('Short / Excess',list.length?shortExcess(ym,''):'')+
+    sec('Attendance',(salaryNote(monthData(ym))+khataTable(monthData(ym),false))),'landscape')
+};
+
+/* ---------- Settings ---------- */
+let stab='',editEmp=null;
+const SHIFT_OPTS=()=>[['',L('Shift বাছুন','Choose shift')],...SHIFTS.map(x=>[x,x+' Shift'])];
+const TABS=[['company','Company'],['prices','Fuel & Price'],['machines','Machines'],['employees','Employees'],['shifts','Shift / Date / Time'],['security','Security / PIN'],['pdf','Report / PDF'],['backup','Backup / Restore'],['look','Appearance / Language'],['calc','Calculation'],['notify','Notifications'],['data','Data & Storage'],['about','About']];
+const inp=(id,val,type='text',extra='')=>`<input id="${id}" type="${type}" value="${esc(val)}" ${extra}>`;
+const sel=(id,list,v)=>`<select id="${id}">${options(list,v)}</select>`;
+const chk=(id,label,v)=>`<label><input type="checkbox" id="${id}" ${v?'checked':''}>${label}</label>`;
+const saveBtn=act=>`<div class="row"><button class="btn" data-act="${act}">${L('Save করুন','Save')}</button></div>`;
+const val=id=>$('#'+id).value.trim();
+function done(msg){if(persist()){dirty=false;render();toast(msg||L('Save হয়েছে','Saved'))}}
+const usage=()=>(new Blob([JSON.stringify(db)]).size/1024).toFixed(1)+' KB'+(idb?' (বড় storage চালু)':' (সীমা প্রায় 5 MB)');
+const panes={
+company:()=>field('Company Name',inp('cn',db.company))+field('Address',inp('ca',db.address))+field('Tagline',inp('ct',db.tagline))+field(L('Logo না থাকলে যে লেখা','Placeholder text'),inp('cl',db.logoText))+saveBtn('saveCompany')+
+  field('Logo Upload / Change','<input type="file" id="logoFile" accept="image/*">')+(db.logo?`<button class="btn red" data-act="removeLogo">${L('Logo সরান','Remove logo')}</button>`:''),
+prices:()=>['HOBC','HSD','Mobil'].map(k=>field(`${k} Price (৳/L)`,inp('p'+k,db.prices[k],'text','inputmode="decimal"'))).join('')+`<p class="note">${L('নতুন দাম শুধু নতুন Entry-তে লাগবে। Save করা রিপোর্ট বদলাবে না।','New prices apply to new entries only. Saved reports never change.')}</p>`+saveBtn('savePrices'),
+machines:()=>db.machines.map(m=>`<div class="fields">${field('Machine Name',`<input data-mn="${esc(m.id)}" value="${esc(m.name)}">`)}${field('Fuel Type',`<select data-mf="${esc(m.id)}">${options([['HOBC','Octane (HOBC)'],['HSD','Diesel (HSD)']],m.fuel)}</select>`)}<label><input type="checkbox" data-ma="${esc(m.id)}" ${m.active?'checked':''}>${L('চালু','Active')}</label></div>`).join('<hr>')+saveBtn('saveMachines')+`<div class="fields">${field(L('নতুন Machine','New machine'),inp('nm',''))}${field('Fuel Type',sel('nf',[['HOBC','Octane (HOBC)'],['HSD','Diesel (HSD)']],'HSD'))}</div><button class="btn alt" data-act="addMachine">+ Add Machine</button>`,
+employees:()=>{const e=db.employees.find(x=>x.id===editEmp);return`<div class="fields">${field('Employee ID',inp('eid',e?.id||'','text',e?'disabled':''))}${field('Employee Name',inp('en',e?.name||''))}${field('Designation',inp('er',e?.role||''))}${field('Shift',sel('es',SHIFT_OPTS(),e?.shift||''))}</div><div class="row"><button class="btn" data-act="saveEmp">${e?L('পরিবর্তন Save','Save changes'):'Add Employee'}</button>${e?`<button class="btn alt" data-act="cancelEmp">${L('বাতিল','Cancel')}</button>`:''}</div>`+
+  `<label class="f">${L('অনেক নাম একসাথে যোগ (প্রতি লাইনে একজন)','Add many, one name per line')}<textarea id="bulk" rows="3"></textarea></label>${field(L('এদের Shift','Their shift'),sel('bs',SHIFT_OPTS(),''))}<button class="btn alt" data-act="addMany">${L('সবাইকে যোগ','Add all')}</button>`+
+  table(['Employee','Action'],db.employees.filter(x=>x.active!==false).map(x=>[`<b>${esc(x.name)}</b><br><small>${x.shift?x.shift+' Shift':L('Shift দেওয়া নেই','No shift')} ${esc(x.role)}</small>`,`<button class="btn alt sm" data-act="editEmp" data-id="${esc(x.id)}">Edit</button> <button class="btn red sm" data-act="delEmp" data-id="${esc(x.id)}">Delete</button>`]))},
+shifts:()=>SHIFTS.map(s=>`<div class="fields">${field(s+' Shift '+L('শুরু','start'),inp('s0'+s,db.shifts[s][0],'time'))}${field(s+' Shift '+L('শেষ','end'),inp('s1'+s,db.shifts[s][1],'time'))}</div>`).join('')+field(L('রাতের C Shift কোন তারিখে ধরবেন','Which date does the night shift belong to'),sel('nd',[['start',L('শুরুর দিন','Day it starts')],['end',L('শেষের দিন','Day it ends')]],db.nightDate))+field('Date Format',sel('df',[['dmy','22/12/2026'],['text','22 Dec 2026'],['ymd','2026-12-22']],db.dateFormat))+field('Time Format',sel('tf',[['12','12-hour'],['24','24-hour']],db.timeFormat))+saveBtn('saveShifts'),
+security:()=>`<p>PIN: <b>${db.pinHash?L('সেট করা আছে','is set'):L('সেট করা নেই','not set')}</b></p><button class="btn" data-act="changePin">${db.pinHash?L('PIN পরিবর্তন','Change PIN'):L('PIN সেট করুন','Set PIN')}</button><p class="note">${L('Report দেখা, PDF ও নতুন Entry-তে PIN লাগে না। Report ও Dip Delete, Restore এবং সব data মোছায় লাগে। এটি শুধু এই ফোন/কম্পিউটারের সাধারণ সুরক্ষা, Server-এর মতো নিরাপত্তা নয়। PIN ভুলে গেলে recovery code দিয়ে নতুন PIN দেওয়া যায়।','PIN is needed to delete reports or dip records, restore, or wipe data. It is basic on-device protection, not server security. A forgotten PIN can be reset with the recovery code.')}</p>`,
+pdf:()=>chk('pd',L('Collection/Expenses-এর বিস্তারিত দেখান','Show collection and expense details'),db.pdf.details)+'<br>'+chk('ps',L('স্বাক্ষরের লাইন দেখান','Show signature lines'),db.pdf.sign)+field('Paper',sel('po',[['portrait','A4 Portrait'],['landscape','A4 Landscape']],db.pdf.orientation))+field('Footer',inp('pf',db.pdf.footer))+`<p class="note">${L('“Print / PDF” চেপে Printer-এর জায়গায় “Save as PDF” বাছুন। Company-র তথ্য PDF-এর উপরে থাকবে।','Press “Print / PDF”, then choose “Save as PDF”.')}</p>`+saveBtn('savePdf'),
+backup:()=>`<p>${L('শেষ backup','Last backup')}: <b>${db.lastBackup?esc(new Date(db.lastBackup).toLocaleString()):L('কখনো না','never')}</b></p><button class="btn" data-act="backup">Download Backup</button>${field('Restore / Import Backup','<input type="file" id="restoreFile" accept=".json,application/json">')}`,
+look:()=>field('Language / ভাষা',sel('lg',[['bn','বাংলা'],['en','English']],db.language))+field('Theme',sel('th',[['light','Light'],['dark','Dark']],db.theme))+field('Font Size',sel('fs',[['14',L('ছোট','Small')],['15',L('মাঝারি','Medium')],['17',L('বড়','Large')],['19',L('খুব বড়','Extra large')]],db.fontSize))+saveBtn('saveLook'),
+calc:()=>field('Short Threshold (৳)',inp('tl',db.shortLimit,'text','inputmode="decimal"'))+field('Excess Threshold (৳)',inp('te',db.excessLimit,'text','inputmode="decimal"'))+`<p class="note">${L(`৳${db.shortLimit} বা বেশি কম হলে Short, ৳${db.excessLimit} বা বেশি হলে Excess। এর নিচের পার্থক্য ধরা হয় না।`,`Short from ৳${db.shortLimit}, excess from ৳${db.excessLimit}. Smaller differences are ignored.`)}</p>`+saveBtn('saveCalc'),
+notify:()=>field('Backup Reminder',sel('bd',[[0,L('বন্ধ','Off')],[1,L('প্রতিদিন','Daily')],[7,L('সপ্তাহে','Weekly')],[30,L('মাসে','Monthly')]],db.backupDays))+field('Important Reminder',inp('rm',db.reminder))+`<p class="muted">${L('Reminder অ্যাপ খুললে Home-এ দেখাবে। অ্যাপ বন্ধ থাকলে notification যাবে না।','Reminders show on Home when the app is open.')}</p>`+saveBtn('saveNotify'),
+data:()=>table(['Stored data','Count'],[['Daily Register',Object.keys(db.reports).length],['Dip Stock',Object.keys(db.dips).length],['Attendance',Object.keys(db.attendance).length],['Employees',db.employees.length],['Storage used',usage()],['Data status',broken?'Error':'OK']])+
+  `<h3>Data Export</h3><button class="btn alt" data-act="csv">${L('সব রিপোর্ট Excel (CSV)','All reports as CSV')}</button><h3>Data Archive</h3>${field(L('যে বছরের রিপোর্ট আলাদা file-এ রাখবেন','Year to archive'),inp('ay',new Date().getFullYear()-1,'number'))}<div class="row"><button class="btn alt" data-act="archive">${L('Archive file নামান','Download archive')}</button><button class="btn red" data-act="purge">${L('ঐ বছর অ্যাপ থেকে মুছুন','Remove that year')}</button></div><hr><button class="btn red" data-act="wipe">Delete All App Data</button>`,
+about:()=>`<h3>Petrol Pump Management System</h3><p>Version ${VERSION}. ${L('Internet ছাড়া চলে। Data এই browser-এই থাকে।','Works offline. Data stays in this browser.')}</p>`+`<p>App Creator: <b>RISAT</b></p>`
+};
+views.settings=m=>{
+  m.innerHTML=stab?`<div class="card"><div class="head"><h2>${TABS.find(t=>t[0]===stab)[1]}</h2><button class="btn alt sm" data-act="stab" data-t="">${L('ফিরে যান','Back')}</button></div>${panes[stab]()}</div>`
+    :`<div class="card"><h2>${L('সেটিংস','Settings')}</h2><div class="slist">${TABS.map(([k,n])=>`<button data-act="stab" data-t="${k}">${n}<span>›</span></button>`).join('')}</div></div>`;
+  if($('#logoFile'))$('#logoFile').onchange=e=>loadLogo(e.target.files[0]);
+  if($('#restoreFile'))$('#restoreFile').onchange=e=>restore(e.target.files[0])
+};
+actions.stab=el=>{stab=el.dataset.t;editEmp=null;render()};
+actions.saveCompany=()=>{db.company=val('cn')||defaults().company;db.address=val('ca');db.tagline=val('ct');db.logoText=val('cl')||'LOGO';done()};
+function loadLogo(file){
+  if(!file)return;const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,img.width*k);c.height=Math.max(1,img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);db.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);done(L('Logo বদলানো হয়েছে','Logo updated'))};
+  img.onerror=()=>toast(L('ছবিটি খোলা গেল না','Could not open that image'),1);img.src=u
+}
+actions.removeLogo=()=>{db.logo='';done()};
+actions.savePrices=()=>{const v={};for(const k of['HOBC','HSD','Mobil']){if(!isNum(val('p'+k))||toNum(val('p'+k))<=0)return toast(k+L(': সঠিক দাম লিখুন',': enter a valid price'),1);v[k]=toNum(val('p'+k))}db.prices=v;reg=null;done(L('নতুন দাম save হয়েছে','Prices saved'))};
+const dupName=list=>new Set(list.map(n=>n.toLowerCase())).size!==list.length;
+actions.saveMachines=()=>{const next=db.machines.map(m=>({id:m.id,name:$(`[data-mn="${CSS.escape(m.id)}"]`).value.trim(),fuel:$(`[data-mf="${CSS.escape(m.id)}"]`).value,active:$(`[data-ma="${CSS.escape(m.id)}"]`).checked}));
+  if(next.some(m=>!m.name)||dupName(next.map(m=>m.name)))return toast(L('প্রতিটি Machine-এর আলাদা নাম দিন','Give each machine a unique name'),1);
+  if(!next.some(m=>m.active))return toast(L('অন্তত একটি Machine চালু রাখুন','Keep at least one machine active'),1);db.machines=next;reg=null;done()};
+actions.addMachine=()=>{const n=val('nm');if(!n||dupName([...db.machines.map(m=>m.name),n]))return toast(L('আলাদা নাম লিখুন','Enter a unique name'),1);db.machines.push({id:'M'+Date.now(),name:n,fuel:val('nf'),active:true});reg=null;done()};
+actions.saveEmp=()=>{const name=val('en');if(!name)return toast(L('কর্মীর নাম লিখুন','Enter the employee name'),1);
+  if(db.employees.some(e=>e.id!==editEmp&&e.active!==false&&e.name.toLowerCase()===name.toLowerCase()))return toast(L('এই নাম আগে থেকেই আছে','This name already exists'),1);
+  if(editEmp){const e=db.employees.find(e=>e.id===editEmp);if(e.name!==name)e.aliases=[...(e.aliases||[]),e.name];Object.assign(e,{name,role:val('er'),shift:val('es')});editEmp=null}
+  else{const id=val('eid')||'EMP'+Date.now().toString().slice(-6);if(db.employees.some(e=>e.id===id))return toast(L('এই ID আগে আছে','That ID already exists'),1);db.employees.push({id,name,role:val('er'),shift:val('es'),active:true})}done()};
+actions.addMany=()=>{const have=new Set(db.employees.filter(e=>e.active!==false).map(e=>e.name.toLowerCase()));let n=0;
+  for(const name of val('bulk').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))if(!have.has(name.toLowerCase())){have.add(name.toLowerCase());db.employees.push({id:'EMP'+Date.now().toString().slice(-7)+n++,name,role:'',shift:val('bs'),active:true})}
+  if(n)done(L(`${n} জন যোগ হয়েছে`,`${n} added`))};
+actions.editEmp=el=>{editEmp=el.dataset.id;render()};actions.cancelEmp=()=>{editEmp=null;render()};
+/* kept as inactive so old attendance still shows the name */
+actions.delEmp=async el=>{const e=db.employees.find(x=>x.id===el.dataset.id);if(await ask(L('কর্মী Delete করবেন?','Delete employee?'),`${esc(e.name)}<p class="muted">${L('পুরোনো হাজিরা ও রিপোর্ট থাকবে।','Old attendance stays.')}</p>`,'Delete',true)){e.active=false;done()}};
+actions.saveShifts=()=>{const s={};for(const k of SHIFTS){s[k]=[val('s0'+k),val('s1'+k)];if(!s[k][0]||!s[k][1])return toast(L('সময় লিখুন','Enter the times'),1)}db.shifts=s;db.nightDate=val('nd');db.dateFormat=val('df');db.timeFormat=val('tf');reg=null;done()};
+actions.changePin=async()=>{if(await setPin())render()};
+actions.savePdf=()=>{db.pdf={details:$('#pd').checked,sign:$('#ps').checked,orientation:val('po'),footer:val('pf')};done()};
+actions.saveLook=()=>{db.language=val('lg');db.theme=val('th');db.fontSize=val('fs');done()};
+actions.saveCalc=()=>{if(!isNum(val('tl'))||!isNum(val('te')))return toast(L('সঠিক অঙ্ক লিখুন','Enter valid amounts'),1);db.shortLimit=toNum(val('tl'));db.excessLimit=toNum(val('te'));done()};
+actions.saveNotify=()=>{db.backupDays=+val('bd');db.reminder=val('rm');done()};
+const today=()=>iso(new Date());
+const noPin=d=>({...d,pinHash:'',pinSalt:'',recoveryHash:'',recoverySalt:''});
+actions.backup=()=>{const stamp=new Date().toISOString();download(`SHS_Petrol_Backup_${today()}.json`,JSON.stringify({app:'shs-petrol',backupVersion:2,exportedAt:stamp,data:{...noPin(db),lastBackup:stamp}},null,1));db.lastBackup=stamp;persist();render();toast(L('Backup file নামানো হয়েছে — Downloads-এ আছে কিনা দেখুন','Backup downloaded — check your Downloads'))};
+async function restore(file){
+  if(!file)return;let next;
+  try{const x=JSON.parse(await file.text());const d=x.app==='shs-petrol'?x.data:x;if(x.backupVersion>2)throw Error('newer version');if(!isObj(d)||!isObj(d.reports)||!isObj(d.prices))throw Error('not a backup');next=migrate(d)}
+  catch(e){return toast(L('এই file দিয়ে restore করা যাবে না: ','Cannot restore this file: ')+e.message,1)}
+  if(db.pinHash&&!broken){const v=await dialog({title:L('PIN দিন','Enter PIN'),body:pinInput('p','PIN')});if(!v)return;if(!pinOk(v.p))return toast(L('ভুল PIN','Wrong PIN'),1)}
+  const x0=JSON.parse(await file.text());
+  if(x0.archiveYear&&!broken){
+    if(!await ask(L('Archive যোগ করবেন?','Add archive?'),L(`${esc(x0.archiveYear)} সালের record যোগ হবে। এখনকার কোনো data মুছবে না বা বদলাবে না।`,`Records for ${esc(x0.archiveYear)} will be added. Nothing current is replaced.`),'Add'))return;
+    for(const k of['reports','dips','attendance'])db[k]={...next[k],...db[k]};
+    for(const[k,v]of Object.entries(next.monthReadings))db.monthReadings[k]=db.monthReadings[k]||v;for(const[k,v]of Object.entries(next.monthSale))db.monthSale[k]=db.monthSale[k]||v;const known=new Set(db.employees.map(e=>e.id));db.employees.push(...next.employees.filter(e=>!known.has(e.id)));
+    reg=null;return done(L('Archive যোগ হয়েছে','Archive added'))
+  }
+  if(!await ask('Restore Backup?',L(`এখনকার সব data বদলে যাবে। Backup-এ আছে: ${Object.keys(next.reports).length}টি রিপোর্ট, ${Object.keys(next.dips).length}টি Dip, ${Object.keys(next.attendance).length}টি হাজিরা।`,`All current data will be replaced. The backup has ${Object.keys(next.reports).length} reports.`),'Restore',true))return;
+  if(db.pinHash&&!broken)for(const k of['pinHash','pinSalt','recoveryHash','recoverySalt'])next[k]=db[k];
+  next.rev=Math.max(next.rev||0,db.rev||0);const prev=db,wasBroken=broken;db=next;broken='';if(!persist()){db=prev;broken=wasBroken;return toast(L('Restore হয়নি: জায়গা নেই','Restore failed: storage full'),1)}try{localStorage.removeItem(DKEY)}catch(_){}
+  drafts={};reg=null;dipDate='';attDate='';dirty=false;render();toast(L('Restore হয়েছে','Restored'))
+}
+actions.csv=()=>{const q=v=>{let s=String(v??'');if(/^[=+\-@\t]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  const rows=[['Date','Shift',...COLS,'Cashier','Short name','Workers'],...reportsWhere(()=>true).map(r=>{const z=aggregate([r]);return[r.date,r.shift,z.HOBC,z.HSD,z.mobil,z.collection,z.expenses,z.total,z.cash,z.short,z.excess,r.cashier,r.shortName,r.dutyNames.join('; ')]})];
+  download(`SHS_Reports_${today()}.csv`,'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+const inYear=(obj,y)=>Object.fromEntries(Object.entries(obj).filter(([k])=>k.startsWith(y+'-')));
+let archived='';
+actions.archive=()=>{const y=val('ay'),d={...noPin(db),reports:inYear(db.reports,y),dips:inYear(db.dips,y),attendance:inYear(db.attendance,y)};download(`SHS_Archive_${y}.json`,JSON.stringify({app:'shs-petrol',backupVersion:2,archiveYear:y,data:d}));archived=y};
+actions.purge=async()=>{const y=val('ay');if(archived!==y)return toast(L('আগে ঐ বছরের Archive file নামান','Download that year’s archive first'),1);if(!await protectedDelete(`${y} — ${L('সব রিপোর্ট, Dip ও হাজিরা','all reports, dips and attendance')}`))return;for(const o of[db.reports,db.dips,db.attendance])for(const k of Object.keys(o))if(k.startsWith(y+'-'))delete o[k];reg=null;done(L('মোছা হয়েছে','Removed'))};
+actions.wipe=async()=>{if(await protectedDelete(L('অ্যাপের সব data','All app data'))){if(idb)await idbRun('readwrite',s=>s.delete('db'));for(const k of[KEY,DKEY,BIGKEY])localStorage.removeItem(k);dirty=false;location.reload()}};
+
+/* ---------- boot ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled&&actions[el.dataset.act])actions[el.dataset.act](el)});
+/* Enter moves to the next box */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('#main input:not(#lockpin)'))return;e.preventDefault();const all=$$('#main input:not([disabled]):not([readonly]):not([type=file]),#main textarea:not([disabled])').filter(x=>x.offsetParent);all[all.indexOf(e.target)+1]?.focus()});
+window.addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue=''}});
+/* another tab saved: pick up its data so we do not write over it */
+window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{db=migrate(JSON.parse(e.newValue));drafts=JSON.parse(localStorage.getItem(DKEY))||{};reg=null;if(!dirty)render()}catch(_){}});
+loadBig().then(()=>{if(broken){
+  applyLook();$('#nav').innerHTML='';
+  $('#main').innerHTML=`<div class="card"><h2>Saved data খোলা যাচ্ছে না</h2><p class="warn">আপনার পুরোনো data মোছা হয়নি, আর অ্যাপ এর উপর কিছু লিখবে না।</p><p class="muted">${esc(broken)}</p><button class="btn" id="raw">নষ্ট data-র কপি নামান</button><label class="f">ভালো Backup file থেকে Restore করুন<input type="file" id="restoreFile" accept=".json"></label></div>`;
+  $('#raw').onclick=()=>download('SHS_damaged_data.txt',localStorage.getItem(KEY)||'','text/plain');$('#restoreFile').onchange=e=>restore(e.target.files[0])
+}else render()});
+
+</script></body></html>
